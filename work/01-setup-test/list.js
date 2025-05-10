@@ -1,8 +1,9 @@
 const path = require('path');
 
 const people = `
-Name           |  NEUID   | Email                     | Slack handle           | github username
-Brett Ritter   | ???      | b.ritter@northeastern.edu | @Brett Ritter (He/Him) | swiftone
+Name           |  NEUID    | Email                     | Slack handle           | github username
+Brett Ritter   | ???       | b.ritter@northeastern.edu | @Brett Ritter (He/Him) | swiftone
+Hsuan Hung Tai | 002020380 | tai.hs@northeastern.edu   | @Isaac Tai (He/Him)    | IsaacTai123
 
 `.split('\n') // convert to array of lines
 .filter( line => !!line.replace(/\s/g,'' )); // Remove empty lines
