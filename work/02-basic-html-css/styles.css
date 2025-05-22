@@ -1,0 +1,26 @@
+header {
+    background-color: #f8c471;
+    display: flex;
+    gap: 15px;
+}
+
+header a {
+    justify-content: left;
+}
+
+footer {
+    background-color: #343a40;
+    color: #ffffff;
+}
+
+footer a:link {
+    color: white;
+}
+
+footer a:visited {
+    color: red;
+}
+
+#index-main {
+    background-color: #f0f0f0;
+}
