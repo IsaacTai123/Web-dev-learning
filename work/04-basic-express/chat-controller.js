@@ -3,14 +3,17 @@ const view = require('./chat-view'); // holds the templates for the generated HT
 
 const controllers = {};
 
-controllers.viewChat = function( req, res ) {
+controllers.viewChat = function (req, res) {
   res.send(view.chatPage(model));
 };
 
-controllers.postMessage = function( req, res ) {
+controllers.postMessage = function (req, res) {
   // Below includes an example of pulling fields from a POST request body
-  const { text } = req.body; // You'll need to add something!
-  // Fill in here - Do not return HTML, just update server data
+  const { username, text } = req.body; // You'll need to add something!
+
+  // Add new message
+  model.addMessage({ sender: username, text: text });
+
   res.redirect('/'); // Redirect to the home page
 };
 
