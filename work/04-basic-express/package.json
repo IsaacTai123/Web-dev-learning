@@ -1,0 +1,16 @@
+{
+  "name": "04-basic-express",
+  "version": "1.0.0",
+  "description": "Due by **Wed Jun 4, 11:59pm **",
+  "main": "chat-controller.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "Isaac Tai",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

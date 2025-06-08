@@ -1,22 +1,22 @@
 const users = { // Yes, an object!  Keep this as an object, you may change the usernames and values
-  "Amit": "Amit", // The keys let you check to see if the user is logged in
-  "Bao": "Bao",  // the values don't really matter, here we reuse the username, but it could be `true`
+  "Isaac": "Isaac", // The keys let you check to see if the user is logged in
+  "TA": "TA",  // the values don't really matter, here we reuse the username, but it could be `true`
 };
 
 const messages = [ // Notice: An array of objects
   {
-    sender: "Amit",
-    text: "You up?",
+    sender: "Isaac",
+    text: "Hi, Do You have time?",
   },
   {
-    sender: "Bao",
-    text: "Yeah, still working on this INFO6250 work, but I keep getting distracted by cat videos",
+    sender: "TA",
+    text: "Yeah, What can I help you?",
   }
 ];
 
 // Below uses destructuring
 function addMessage({ sender, text }) { // Leave this as `sender` - I want to see you solve the name disagreement
-  // Fill in!
+  messages.push({ sender, text });
 }
 
 // These files demonstrating various ways of building our exports

@@ -1,0 +1,21 @@
+/* How to remove default settings... */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* Center the whole chat box */
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+}
+
+span {
+	font-size: 1rem;
+	font-family: 'Courier New', Courier, monospace;
+	font-weight: bold;
+	color: black;
+}
