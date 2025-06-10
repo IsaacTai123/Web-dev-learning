@@ -31,7 +31,7 @@ const loginView = {
 		`
 	},
 
-	loginFail: function () {
+	loginFail: function (errorMsg) {
 		return `
 			<!DOCTYPE html>
 			<html lang="en">
@@ -43,7 +43,7 @@ const loginView = {
 				<title>Document</title>
 			</head>
 			<body>
-				<p>Status 400: Bad Request (Invalid username)</p>
+				<p>Bad Request: ${errorMsg}</p>
 				<a href="/">Back to Home</a>
 			</body>
 			</html>
