@@ -21,11 +21,11 @@ const profileView = {
 
 	logout: function () {
 		return `
-			<div class="logout-form">
+			<section class="logout">
 				<form action="/logout" method="POST">
 					<button type="submit" class="logout-btn">Logout</button>
 				</form>
-			</div>
+			</section>
 		`
 	},
 
@@ -34,13 +34,14 @@ const profileView = {
 		const { storedWord } = model.users[username];
 
 		return `
-			<div class="stored-word">
+			<section class="stored-word">
+				<h2>Stored Word</h2>
 				<p>User: ${username}, Stored Word: ${storedWord ? storedWord : '""'}</p>
 				<form action="/update" method="POST">
 					<input type="text" name="storedWord" class="storedWord-input"/>
 					<button type="submit" class="update-btn">Update</button>
 				</form>
-			</div>
+			</section>
 		`
 	}
 }

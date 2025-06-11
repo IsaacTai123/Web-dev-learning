@@ -20,7 +20,8 @@ const loginView = {
 
 	loginForm: function () {
 		return `
-			<div class="login-form">
+			<section class="login">
+				<h2>Login Page</h2>
 				<form action="/login" method="POST">
 					<label for="username">Username: </label>
 					<input type="text" id="username" name="username" class="login-input"/>
@@ -28,7 +29,7 @@ const loginView = {
 						<button type="submit" class="login-btn">Login</button>
 					</div>
 				</form>
-			</div>
+			</section>
 		`
 	},
 
@@ -44,10 +45,10 @@ const loginView = {
 				<title>Document</title>
 			</head>
 			<body>
-				<div class="invalid-username">
-					<p>Bad Request: ${errorMsg}</p>
+				<section class="invalid-username">
+					<h2>Bad Request: ${errorMsg}</h2>
 					<a href="/">Back to Home</a>
-				</div>
+				</section>
 			</body>
 			</html>
 		`
