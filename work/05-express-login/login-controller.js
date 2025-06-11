@@ -10,9 +10,10 @@ const isValid = (sid) => {
 controllers.viewProfile = function (req, res) {
 	// If cookie has sid redirect to data page, if not show login page
 	const sid = req.cookies.sid;
-	if (!sid && !isValid(sid)) {
+	if (!sid || !isValid(sid)) {
 		res.clearCookie('sid');
 		res.send(loginView.loginPage());
+		return;
 	}
 
 	res.send(profileView.profilePage(sid, model));

@@ -6,7 +6,7 @@ const app = express();
 const PORT = 3000;
 
 app.use(cookieParser());
-app.use(express.static('/public'));
+app.use(express.static('./public'));
 
 app.get('/', controllers.viewProfile);
 app.post('/login', express.urlencoded({ extended: false }), controllers.verifiedLogin);

@@ -1,0 +1,62 @@
+.login-form {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+}
+
+.login-form form {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	font-size: 1.5rem;
+	font-weight: bold;
+	gap: 0.2rem;
+	row-gap: 0.8rem;
+	border: 0.2rem solid black;
+	padding: 0.5rem;
+	min-width: 15rem;
+	max-width: 20vw;
+}
+
+.login-input {
+	line-height: 1.5rem;
+	flex: 1;
+	padding: 0 0.3rem;
+}
+
+.btn-row {
+	display: flex;
+	justify-content: space-around;
+	width: 100%;
+}
+
+.login-btn {
+	background-color: rgb(30, 172, 30);
+	font-size: 1.2rem;
+	padding: 0.3rem;
+	cursor: pointer;
+}
+
+/* Invalid Username */
+.invalid-username {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	row-gap: 1rem;
+	text-align: center;
+}
+
+.invalid-username p {
+	font-size: 1.5rem;
+	color: red;
+}
+
+.invalid-username a {
+	color: blue;
+	text-decoration: none;
+	cursor: pointer;
+	font-size: 1.2rem;
+}

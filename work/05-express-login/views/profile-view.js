@@ -8,7 +8,7 @@ const profileView = {
 				<meta charset="UTF-8">
 				<meta name="viewport" content="width=device-width, initial-scale=1.0">
 				<link rel="stylesheet" href="/styles.css">
-				<link rel="stylesheet" href="/login.css">
+				<link rel="stylesheet" href="/profile.css">
 				<title>Document</title>
 			</head>
 			<body>
@@ -23,7 +23,7 @@ const profileView = {
 		return `
 			<div class="logout-form">
 				<form action="/logout" method="POST">
-					<button type="submit">Logout</button>
+					<button type="submit" class="logout-btn">Logout</button>
 				</form>
 			</div>
 		`
@@ -37,8 +37,8 @@ const profileView = {
 			<div class="stored-word">
 				<p>User: ${username}, Stored Word: ${storedWord ? storedWord : '""'}</p>
 				<form action="/update" method="POST">
-					<input type="text" name="storedWord"/>
-					<button type="submit">Update</button>
+					<input type="text" name="storedWord" class="storedWord-input"/>
+					<button type="submit" class="update-btn">Update</button>
 				</form>
 			</div>
 		`
