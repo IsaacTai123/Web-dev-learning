@@ -1,5 +1,5 @@
 const loginView = {
-	loginPage: function () {
+	loginPage: function (errorMsg) {
 		return `
 			<!DOCTYPE html>
 			<html lang="en">
@@ -11,16 +11,18 @@ const loginView = {
 				<title>Document</title>
 			</head>
 			<body>
-				${loginView.loginForm()}
+				${loginView.loginForm(errorMsg)}
 			</body>
 			</html>
 		`
 	},
 
-	loginForm: function () {
+	loginForm: function (errorMsg = '') {
+		const pElement = `<p class="errorMsg">${errorMsg}</p>`;
 		return `
 			<section class="login">
 				<h2>Login Page</h2>
+				${errorMsg ? pElement : ''}
 				<form action="/login" method="POST">
 					<label for="username">Username: </label>
 					<input type="text" id="username" name="username" class="login-input"/>
@@ -31,27 +33,6 @@ const loginView = {
 			</section>
 		`
 	},
-
-	loginFail: function (errorMsg) {
-		return `
-			<!DOCTYPE html>
-			<html lang="en">
-			<head>
-				<meta charset="UTF-8">
-				<meta name="viewport" content="width=device-width, initial-scale=1.0">
-				<link rel="stylesheet" href="/styles.css">
-				<link rel="stylesheet" href="/login.css">
-				<title>Document</title>
-			</head>
-			<body>
-				<section class="invalid-username">
-					<h2>Bad Request: ${errorMsg}</h2>
-					<a href="/">Back to Home</a>
-				</section>
-			</body>
-			</html>
-		`
-	}
 };
 
 module.exports = loginView;

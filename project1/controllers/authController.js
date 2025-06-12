@@ -27,12 +27,12 @@ controllers.handleLogin = function (req, res) {
 	// Verify format
 	// username must consist of letters and numbers only, no special characters or spaces allowed
 	if (!username || !/^[a-zA-Z0-9]+$/.test(username)) {
-		res.status(400).send(loginView.loginFail("Invalid Username"));
+		res.status(400).send(loginView.loginPage("Invalid Username"));
 		return;
 	}
 
 	if (username.toLowerCase() === "dog") {
-		res.status(403).send(loginView.loginFail("user not allowed"));
+		res.status(403).send(loginView.loginPage("\"dog\" is not granted access."));
 	}
 
 	// Store data
