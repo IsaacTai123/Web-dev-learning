@@ -5,5 +5,6 @@ const authController = require('../controllers/authController');
 const gameController = require('../controllers/gameController');
 
 router.get('/', authController.checkSessionId, gameController.showGame);
+router.post('/guess', express.urlencoded({ extended: false }), authController.checkSessionId, gameController.checkGuess);
 
 module.exports = router;

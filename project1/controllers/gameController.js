@@ -12,4 +12,22 @@ controllers.showGame = function (req, res) {
 	res.send(gameView.gamePage(user.gameData));
 }
 
+controllers.checkGuess = function (req, res) {
+	const username = req.username;
+	const user = userStore.getUser(username);
+	const secretWord = user.gameData.secretWord;
+	let guessArray = [];
+
+	// collect all char from input fields
+	for (let i = 0; i < secretWord.length; i++) {
+		let char = req.body[`letter${i}`] || '';
+		guessArray.push(char.toLowerCase());
+	}
+
+	const guess = guessArray.join('');
+	userStore.handleGuess(guess, user);
+	res.redirect('/');
+}
+
+
 module.exports = controllers;

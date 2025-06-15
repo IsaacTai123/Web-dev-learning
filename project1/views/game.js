@@ -42,13 +42,16 @@ const gameView = {
 	},
 
 	inputBox: function (gameData) {
-		let boxes = [...gameData.secretWord].map(() => {
-			return `<input type="text" maxlength="1" class="letter-box"/>`
+		let boxes = [...gameData.secretWord].map((_, index) => {
+			return `<input type="text" name="letter${index}" maxlength="1" class="letter-box"/>`
 		}).join("");
 
 		return `
 		<section class="input-fields">
-			${boxes}
+			<form action="/guess" method="POST">
+				${boxes}
+				<button type="submit">Submit</button>
+			</form>
 		</section>
 		`;
 	},
