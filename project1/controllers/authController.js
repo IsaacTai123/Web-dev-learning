@@ -43,13 +43,11 @@ controllers.handleLogin = function (req, res) {
 	res.redirect('/');
 }
 
-
-
 controllers.handleLogout = function (req, res) {
 	const { sid } = req.cookies;
 
 	if (sid) {
-		delete model.sessions[sid];
+		delete sessionModel.sessionStore[sid];
 		res.clearCookie('sid');
 	}
 

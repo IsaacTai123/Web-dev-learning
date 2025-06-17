@@ -29,5 +29,13 @@ controllers.checkGuess = function (req, res) {
 	res.redirect('/');
 }
 
+controllers.newGame = function (req, res) {
+	const username = req.username;
+	let user = userStore.getUser(username);
+	if (!user) { return; }
+	userStore.createNewGame(username);
+	res.send(gameView.gamePage(user.gameData));
+}
+
 
 module.exports = controllers;

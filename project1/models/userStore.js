@@ -46,7 +46,7 @@ function createNewGame(username) {
 		lastGuess: {
 			word: "",
 			isValid: null,
-			errorMsg: "",
+			statusMsg: "",
 			positionCorrect: [],
 			positionWrongPlace: [],
 		}
@@ -116,7 +116,7 @@ function updatePreviousGuesses(user, guess, matchCount) {
 
 function setLastGuess(
 	user, guess, isValid,
-	errorMsg = "",
+	statusMsg = "",
 	positionCorrect = [],
 	positionWrongPlace = []
 ) {
@@ -124,7 +124,7 @@ function setLastGuess(
 	user.gameData.lastGuess = {
 		word: guess,
 		isValid,
-		errorMsg,
+		statusMsg,
 		positionCorrect,
 		positionWrongPlace,
 	};
@@ -180,10 +180,14 @@ function handleGuess(guess, user) {
 	if (possibleWords.includes(guess) && !previousGuesses.includes(guess)) {
 		const { isCorrectGuess, matchCount, positionCorrect, positionWrongPlace } = checkCorrect(guess, game.secretWord);
 		updatePreviousGuesses(user, guess, matchCount);
-		setLastGuess(user, guess, true, "", positionCorrect, positionWrongPlace);
+
+		const message = isCorrectGuess ? "Congratulation! You Won!" : "Incorrect Guess, Try again";
+		setLastGuess(user, guess, true, message, positionCorrect, positionWrongPlace);
+
 		if (isCorrectGuess) {
 			game.won = true;
 		}
+
 		console.log(JSON.stringify(user, null, 2));
 		return true;
 	}

@@ -13,7 +13,8 @@ const gameView = {
 		<body>
 			<h2>Make your Guess</h2>
 			${gameView.logout()}
-			${gameView.inputBox(gameData)}
+			${gameView.newGame()}
+			${gameView.playArea(gameData)}
 			${gameView.possibleWords(gameData)}
 			${gameView.previousGuess(gameData)}
 		</body>
@@ -33,7 +34,7 @@ const gameView = {
 
 	newGame: function () {
 		return `
-			<section class="game">
+			<section class="new-game">
 				<form action="/new-game" method="POST">
 					<button type="submit" class="new-game-btn">Start a New Game</button>
 				</form>
@@ -41,14 +42,15 @@ const gameView = {
 		`
 	},
 
-	inputBox: function (gameData) {
+	playArea: function (gameData) {
 		let boxes = [...gameData.secretWord].map((_, index) => {
 			return `<input type="text" name="letter${index}" maxlength="1" class="letter-box"/>`
 		}).join("");
 
 		return `
-		<section class="input-fields">
+		<section class="game-fields">
 			<form action="/guess" method="POST">
+				<span>${gameData.lastGuess.statusMsg}</span>
 				${boxes}
 				<button type="submit">Submit</button>
 			</form>
@@ -63,6 +65,7 @@ const gameView = {
 
 		return `
 		<section class="possible-words">
+			<h3>Possible Words</h3>
 			${words}
 		</section>
 		`;
@@ -75,6 +78,7 @@ const gameView = {
 
 		return `
 		<section class="previous-guesses">
+			<h3>Previous Guesses</h3>
 			<ol>
 				${guessed}
 			</ol>
