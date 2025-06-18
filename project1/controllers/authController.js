@@ -11,7 +11,6 @@ const isValid = (sid) => {
 // sid checks is require for lots of action so convert it to middleware function
 // avoid repeating logic
 controllers.checkSessionId = function (req, res, next) {
-	// If cookie has sid redirect to data page, if not show login page
 	const sid = req.cookies.sid;
 	if (!sid || !isValid(sid)) {
 		res.clearCookie('sid');
@@ -37,7 +36,6 @@ controllers.handleLogin = function (req, res) {
 		res.status(403).send(loginView.loginPage("\"dog\" is not granted access."));
 	}
 
-	// Store data
 	const sid = sessionModel.registerSession(username);
 	if (sid) {
 		res.cookie('sid', sid);

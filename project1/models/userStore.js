@@ -186,7 +186,6 @@ function handleGuess(guess, user) {
 			recordCurrentGame(user);
 		}
 
-		console.log(JSON.stringify(user, null, 2));
 		return true;
 	}
 

@@ -20,7 +20,6 @@ controllers.checkGuess = function (req, res) {
 	const secretWord = user.gameData.secretWord;
 	let guessArray = [];
 
-	// collect all char from input fields
 	for (let i = 0; i < secretWord.length; i++) {
 		let char = req.body[`letter${i}`] || '';
 		guessArray.push(char.toLowerCase());
