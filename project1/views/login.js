@@ -1,3 +1,5 @@
+'use strict';
+
 const loginView = {
 	loginPage: function (errorMsg) {
 		return `

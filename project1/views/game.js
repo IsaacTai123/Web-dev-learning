@@ -1,3 +1,5 @@
+'use strict';
+
 const gameView = {
 	gamePage: function (user, topPlayer) {
 		const gameData = user.gameData;
@@ -83,7 +85,7 @@ const gameView = {
 	},
 
 	playArea: function (gameData) {
-		const { positionCorrect, positionWrongPlace } = gameData.lastGuess;
+		const { positionCorrect = [], positionWrongPlace = [] } = gameData.lastGuess || {};
 		const isWon = gameData.won;
 		const wonClass = isWon ? "won" : "";
 		const disabledAttr = isWon ? "disabled" : "";

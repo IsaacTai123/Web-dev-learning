@@ -1,3 +1,5 @@
+'use strict';
+
 const loginView = require('../views/login');
 const sessionModel = require('../models/sessionStore');
 const controllers = {};

@@ -1,3 +1,5 @@
+'use strict';
+
 const possibleWords = require('./words');
 const users = {}
 
@@ -184,10 +186,12 @@ function handleGuess(guess, user) {
 			recordCurrentGame(user);
 		}
 
+		console.log(JSON.stringify(user, null, 2));
 		return true;
 	}
 
-	setLastGuess(user, guess, false, "Invalid guess. Please use a word from the possible words list.", null, null);
+	setLastGuess(user, guess, false, "Invalid guess. Please use a word from the possible words list.");
+	console.log(JSON.stringify(user, null, 2));
 	return false;
 }
 

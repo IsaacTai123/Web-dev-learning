@@ -126,6 +126,8 @@
 
 .play-area .status-msg {
 	font-size: 1.3rem;
+	text-align: center;
+	width: 80%;
 }
 
 .status-invalid {

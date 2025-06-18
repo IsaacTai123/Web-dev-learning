@@ -1,3 +1,5 @@
+'use strict';
+
 const gameView = require('../views/game');
 const userStore = require('../models/userStore');
 const controllers = {};
