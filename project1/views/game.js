@@ -16,7 +16,7 @@ const gameView = {
 			<div class="main-layout">
 				${gameView.gameRecord(user)}
 				${gameView.playArea(gameData)}
-				${gameView.guessRole()}
+				${gameView.colorGuide()}
 			</div>
 			<div class="game-panels">
 				${gameView.possibleWords(gameData)}
@@ -119,17 +119,17 @@ const gameView = {
 		`;
 	},
 
-	guessRole: function () {
+	colorGuide: function () {
 		return `
-		<section class="guess-rule">
+		<section class="color-guide">
 			<h3>Color Guide</h3>
 			<ul>
-				<li class="rule-list">
-					<div class="rule-icon green"></div>
+				<li class="color-item">
+					<div class="color-icon green"></div>
 					<span>Correct letter in correct position</span>
 				</li>
-				<li class="rule-list">
-					<div class="rule-icon yellow"></div>
+				<li class="color-item">
+					<div class="color-icon yellow"></div>
 					<span>Correct letter but wrong position</span>
 				</li>
 			</ul>
@@ -156,7 +156,12 @@ const gameView = {
 		let guessed = [...gameData.previousGuesses]
 			.reverse()
 			.map((guess) => {
-				return `<li class="word-item previous-word">${guess.word} - ${guess.matchCount} char matched</li>`
+				return `
+					<li class="word-item previous-word">
+						<span>${guess.word}</span>
+						<span>${guess.matchCount} char matched</span>
+					</li>
+				`;
 			})
 			.join("");
 

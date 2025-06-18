@@ -100,6 +100,7 @@
 	font-weight: bold;
 	text-transform: capitalize;
 	letter-spacing: 0.5px;
+	white-space: nowrap;
   }
 
 /* Play Area */
@@ -196,7 +197,7 @@
 }
 
 /* Guess Rule */
-.guess-rule {
+.color-guide {
 	grid-column: rule-start / layout-end;
 	grid-row: 1;
 	place-items: center;
@@ -208,30 +209,31 @@
 	justify-self: center;
 }
 
-.guess-rule h3 {
+.color-guide h3 {
 	color:rgb(20, 12, 5);
 	gap: 0.5rem;
 	margin-bottom: 1rem;
 }
 
-.rule-list {
+.color-item {
 	list-style: none;
 	display: flex;
 	gap: 0.5rem;
 	margin-bottom: 0.3rem;
+	white-space: nowrap;
 }
 
-.rule-icon {
+.color-icon {
 	width: 1.5rem;
 	height: 1.5rem;
 	border-radius: 4px;
 }
 
-.rule-icon.green {
+.color-icon.green {
 	background-color: #4caf50;
 }
 
-.rule-icon.yellow {
+.color-icon.yellow {
 	background-color: #ffc107;
 }
 
@@ -296,5 +298,8 @@
 
 .previous-word {
 	color: black;
-	background: linear-gradient(135deg, #e7b009, #f48506)
+	background: linear-gradient(135deg, #e7b009, #f48506);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
