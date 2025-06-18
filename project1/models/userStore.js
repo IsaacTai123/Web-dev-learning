@@ -192,7 +192,7 @@ function handleGuess(guess, user) {
 		return true;
 	}
 
-	setLastGuess(user, guess, true, "Invalid Guess", null, null);
+	setLastGuess(user, guess, false, "Invalid guess. Please use a word from the possible words list.", null, null);
 	console.log(JSON.stringify(user, null, 2));
 	return false;
 }
