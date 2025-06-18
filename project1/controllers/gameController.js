@@ -9,7 +9,7 @@ controllers.showGame = function (req, res) {
 		user = userStore.createNewUser(username);
 	}
 
-	res.send(gameView.gamePage(user));
+	res.send(gameView.gamePage(user, userStore.getTopPlayerByBestGuess()));
 }
 
 controllers.checkGuess = function (req, res) {
@@ -34,7 +34,7 @@ controllers.newGame = function (req, res) {
 	let user = userStore.getUser(username);
 	if (!user) { return; }
 	userStore.createNewGame(username);
-	res.send(gameView.gamePage(user));
+	res.send(gameView.gamePage(user, userStore.getTopPlayerByBestGuess()));
 }
 
 

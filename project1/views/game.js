@@ -1,5 +1,5 @@
 const gameView = {
-	gamePage: function (user) {
+	gamePage: function (user, topPlayer) {
 		const gameData = user.gameData;
 		return `
 		<!DOCTYPE html>
@@ -14,7 +14,7 @@ const gameView = {
 		<body>
 			${gameView.menuBar()}
 			<div class="main-layout">
-				${gameView.gameRecord(user)}
+				${gameView.gameRecord(user, topPlayer)}
 				${gameView.playArea(gameData)}
 				${gameView.colorGuide()}
 			</div>
@@ -40,17 +40,28 @@ const gameView = {
 		`
 	},
 
-	gameRecord: function (user) {
+	gameRecord: function (user, topPlayer) {
 		const record = user.gameRecord;
+		const extraRecord = {
+			leaderBoard: topPlayer ? topPlayer.username : "N/A",
+			bestScoreOnBoard: topPlayer ? topPlayer.bestGuessCount : "N/A",
+			currentValidGuessCount: user.gameData ? user.gameData.validGuessCount : null,
+		}
+
+		const allRecords = { ...record, ...extraRecord };
+
 		const recordItems = [
 			{ key: 'totalGame', label: 'Total Games' },
 			{ key: 'gamesWon', label: 'Games Won' },
 			{ key: 'bestGuessCount', label: 'Best Score' },
-			{ key: 'worstGuessCount', label: 'Worst Score' }
+			{ key: 'worstGuessCount', label: 'Worst Score' },
+			{ key: 'leaderBoard', label: 'Top Player' },
+			{ key: 'bestScoreOnBoard', label: 'Top Score' },
+			{ key: 'currentValidGuessCount', label: 'Current Count' },
 		];
 
 		const records = recordItems.map((item) => {
-			const value = record[item.key];
+			const value = allRecords[item.key];
 			const displayValue = value != null ? value : "N/A";
 
 			return `
@@ -63,7 +74,7 @@ const gameView = {
 
 		return `
 		<section class="game-record">
-			<h3>Personal Record</h4>
+			<h3>Game Record</h4>
 			<ul class="records">
 				${records}
 			</ul>

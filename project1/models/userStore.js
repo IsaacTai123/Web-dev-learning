@@ -27,11 +27,6 @@ function createNewGame(username) {
 		return;
 	}
 
-	// Before starting a new game, save the previous one to history — unless it’s the user’s first login.
-	if (user.gameData) {
-		recordCurrentGame(user);
-	}
-
 	const secretWord = pickRandomWord(possibleWords);
 
 	// Help for grading
@@ -186,15 +181,37 @@ function handleGuess(guess, user) {
 
 		if (isCorrectGuess) {
 			game.won = true;
+			recordCurrentGame(user);
 		}
 
-		console.log(JSON.stringify(user, null, 2));
 		return true;
 	}
 
 	setLastGuess(user, guess, false, "Invalid guess. Please use a word from the possible words list.", null, null);
-	console.log(JSON.stringify(user, null, 2));
 	return false;
+}
+
+function getTopPlayerByBestGuess() {
+	let topPlayer = null;
+	let bestGuess = Infinity;
+
+	for (const username in users) {
+		const user = users[username];
+		const record = user.gameRecord;
+
+		if (
+			record.bestGuessCount !== null &&
+			record.bestGuessCount < bestGuess
+		) {
+			bestGuess = record.bestGuessCount;
+			topPlayer = {
+				username,
+				bestGuessCount: record.bestGuessCount,
+			};
+		}
+	}
+
+	return topPlayer;
 }
 
 module.exports = {
@@ -202,4 +219,5 @@ module.exports = {
 	createNewUser,
 	createNewGame,
 	handleGuess,
+	getTopPlayerByBestGuess,
 }
