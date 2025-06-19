@@ -190,7 +190,6 @@ function handleGuess(guess, user) {
 	}
 
 	setLastGuess(user, guess, false, "Invalid guess. Please use a word from the possible words list.");
-	console.log(JSON.stringify(user, null, 2));
 	return false;
 }
 
