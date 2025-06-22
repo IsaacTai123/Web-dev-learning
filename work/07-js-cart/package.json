@@ -1,0 +1,27 @@
+{
+  "name": "07-js-cart",
+  "version": "1.0.0",
+  "description": "Due by **Wed Jun 25, 11:59pm **",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "build": "npx webpack --watch",
+    "dev-start": "node --watch server.js",
+    "dev-server": "npx webpack-dev-server"
+  },
+  "keywords": [],
+  "author": "Isaac Tai <kevincurry438@gmail.com> (https://github.com/IsaacTai123)",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.27.4",
+    "@babel/preset-env": "^7.27.2",
+    "babel-loader": "^10.0.0",
+    "webpack": "^5.99.9",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "webpack-dev-server": "^5.2.2"
+  }
+}
