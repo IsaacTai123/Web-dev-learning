@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node server.js",
-    "build": "npx webpack --watch",
+    "build": "npx webpack",
+    "dev-build": "npx webpack --watch",
     "dev-start": "node --watch server.js",
     "dev-server": "npx webpack-dev-server"
   },

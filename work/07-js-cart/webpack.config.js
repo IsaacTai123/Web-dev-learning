@@ -2,7 +2,7 @@ const path = require('path');
 
 module.exports = {
   mode: 'development',
-  entry: './src/bundle.js',
+  entry: './src/shopping.js',
   devtool: 'source-map',
   devServer: {
     static: path.join(__dirname, 'public'),
