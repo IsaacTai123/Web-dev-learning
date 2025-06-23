@@ -11,11 +11,29 @@ const cart = []; // { name: "", quantity: 0 }
 const state = {
 	products,
 	cart,
-	currentPage: PAGES.PRODUCTS,
+	ui: {
+		currentPage: PAGES.PRODUCTS,
+		[PAGES.PRODUCTS]: {
+			cartVisible: false,
+		}
+	}
 }
 
-function addNewProduct() { }
+function addToCart(productName) {
+	const existing = state.cart.find(item => item.name === productName);
+	if (existing) {
+		existing.quantity++;
+	} else {
+		state.cart.push({ name: productName, quantity: 1 });
+	}
+}
 
-function listingCart() { }
+function countCartQuantity() {
+	let count = 0;
+	for (const item of state.cart) {
+		count += item.quantity;
+	}
+	return count;
+}
 
-export { state };
+export { state, countCartQuantity, addToCart };
