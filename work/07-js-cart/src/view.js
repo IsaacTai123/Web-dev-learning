@@ -54,8 +54,11 @@ function renderProductsPage(state) {
 }
 
 function renderCart(state) {
+	let totalPrice = 0;
 	const cartHtml = state.cart.map((item, index) => {
 		const product = getProductById(item.productId);
+		const itemPrice = (product.price * item.quantity).toFixed(2);
+		totalPrice += Number(itemPrice);
 
 		return `
 			<li class="cart-item" data-index="${index}">
@@ -65,21 +68,25 @@ function renderCart(state) {
 				<button class="decrease-btn">-</button>
 				<span class="cart-item-quantity">x ${item.quantity}</span>
 				<button class="increase-btn">+</button>
+				<span class="cart-item-total">Price: $${itemPrice}</span>
 			</li>
 		`;
 	}).join("");
 
 	const emptyHtml = '<li class="empty-cart">Nothing in the cart</li>';
 
+
 	const cartSection = `
 		<h2 class="cart-title">Cart Items</h2>
 		<ul class="cart-list">
 			${state.cart.length == 0 ? emptyHtml : cartHtml}
 		</ul>
-		<button class="close-cart">Close View</button>
+		<span class="total-price">Total Price: $${totalPrice.toFixed(2)}</span>
+		<button class="hide-cart">Hide Cart</button>
+		<button class="checkout" ${state.cart.length == 0 ? "disabled" : ""}>Checkout</button>
 	`;
 
 	return cartSection;
 }
 
-export { render };
+export default render;

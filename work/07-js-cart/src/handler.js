@@ -1,11 +1,11 @@
-import { render } from "./view";
-import { addToCart, decreaseFromCart } from "./model";
+import render from "./view";
+import { addToCart, clearCart, decreaseFromCart } from "./model";
 import { PAGES } from "./constants";
 
 function attachCartHandlers(state) {
 	const contentEl = document.querySelector(".content");
 	contentEl.addEventListener("click", (e) => {
-		if (e.target.classList.contains("view-cart-btn") || e.target.classList.contains("close-cart")) {
+		if (e.target.classList.contains("view-cart-btn") || e.target.classList.contains("hide-cart")) {
 			state.ui[PAGES.PRODUCTS].cartVisible = !state.ui[PAGES.PRODUCTS].cartVisible;
 			render(state);
 			return;
@@ -33,6 +33,13 @@ function attachCartHandlers(state) {
 			if (!cartItemEl) return;
 			const itemIndex = cartItemEl.dataset.index;
 			addToCart(state.cart[itemIndex].productId);
+			render(state);
+			return;
+		}
+
+		if (e.target.classList.contains("checkout")) {
+			state.ui[PAGES.PRODUCTS].cartVisible = !state.ui[PAGES.PRODUCTS].cartVisible;
+			clearCart();
 			render(state);
 			return;
 		}

@@ -50,4 +50,8 @@ function countCartQuantity() {
 	return count;
 }
 
-export { state, getProductById, countCartQuantity, addToCart, decreaseFromCart };
+function clearCart() {
+	state.cart = [];
+}
+
+export { state, getProductById, countCartQuantity, addToCart, decreaseFromCart, clearCart };
