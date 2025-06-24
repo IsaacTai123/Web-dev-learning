@@ -1,5 +1,5 @@
 import { PAGES } from "./constants";
-import { countCartQuantity } from "./model";
+import { countCartQuantity, getProductById } from "./model";
 
 function render(state) {
 	if (state.ui.currentPage === PAGES.PRODUCTS) {
@@ -55,15 +55,21 @@ function renderProductsPage(state) {
 
 function renderCart(state) {
 	const cartHtml = state.cart.map((item, index) => {
+		const product = getProductById(item.productId);
+
 		return `
 			<li class="cart-item" data-index="${index}">
-				<span class="cart-item-name">${item.name}</span>
+				<img class="cart-img" src="${product.img}" alt="${product.img}">
+				<span class="cart-item-name">${product.name}</span>
+
+				<button class="decrease-btn">-</button>
 				<span class="cart-item-quantity">x ${item.quantity}</span>
+				<button class="increase-btn">+</button>
 			</li>
 		`;
 	}).join("");
 
-	const emptyHtml = '<li class="empty-cart">Cart is Empty</li>';
+	const emptyHtml = '<li class="empty-cart">Nothing in the cart</li>';
 
 	const cartSection = `
 		<h2 class="cart-title">Cart Items</h2>
