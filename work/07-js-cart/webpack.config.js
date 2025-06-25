@@ -7,7 +7,7 @@ module.exports = {
   devServer: {
     static: path.join(__dirname, 'public'),
     compress: true,
-    port: 5000,
+    port: 8000,
   },
   output: {
     filename: 'bundle.js',
