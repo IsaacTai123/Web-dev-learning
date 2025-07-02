@@ -23,7 +23,7 @@ export function fetchLogin(username) {
   // fetch() rejects on network error
   // So we convert that to a formatted error object
   // so our caller can handle all "errors" in a similar way
-  .catch( err => Promise.reject({ error: 'network-error' }) )
+  .catch( err => Promise.reject({ error: 'network-error', detail: err }) )
   .then( response => {
     if(!response.ok) {  // response.ok checks the status code from the service
       // This service returns JSON on errors,
@@ -34,5 +34,17 @@ export function fetchLogin(username) {
   });
 }
 
+export function fetchSession() {
+  return fetch("/api/session", { method: "GET" })
+    .catch( err => 
+      Promise.reject({ error: "network-error", detail: err })
+    )
+    .then(handleJsonResponse);
+}
 
-
+function handleJsonResponse(res) {
+  if (!res.ok) {
+    return res.json().then(err => Promise.reject(err));
+  }
+  return res.json();
+}
