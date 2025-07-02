@@ -21,7 +21,11 @@ export function attachLoginHandlers() {
           render(state);
         })
         .catch( err => { 
-          setError(err.error);
+          if (err.status === 400 && err.error === "required-username") {
+            setError("Invalid Username");
+          } else if (err.status === 403 && err.error === "auth-insufficient") {
+            setError("Username not allowed")
+          }
           render(state);
         });
     }
@@ -44,9 +48,9 @@ export function attachProfileHandlers() {
           render(state);
         })
         .catch( ({ status, error }) => { 
-          if (status == 401 || error === "auth-missing") {
+          if (status == 401 && error === "auth-missing") {
             clearAll();
-            setError(error);
+            setError("Missing authentication! Please login again");
             render(state);
             return;
           }
