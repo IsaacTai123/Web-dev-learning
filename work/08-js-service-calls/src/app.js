@@ -1,6 +1,7 @@
 import { state } from "./model";
 import { render } from "./view";
-import { attachLoginHandlers } from "./handler";
+import { attachLoginHandlers, attachProfileHandlers } from "./handler";
 
 render(state);
 attachLoginHandlers();
+attachProfileHandlers()
