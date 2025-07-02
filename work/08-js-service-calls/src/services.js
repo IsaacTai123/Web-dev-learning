@@ -42,6 +42,14 @@ export function fetchSession() {
     .then(handleJsonResponse);
 }
 
+export function fetchLogout() {
+  return fetch("/api/session", {
+    method: "DELETE",
+  })
+    .catch( () => Promise.reject({ error: "network-error" }) )
+    .then(res => res.json());
+}
+
 export function fetchWordUpdate(word) {
   return fetch("/api/word", {
     method: "PUT",
@@ -50,15 +58,16 @@ export function fetchWordUpdate(word) {
     },
     body: JSON.stringify({ word }),
   })
-  .catch( () => Promise.reject({ error: "network-error" }) )
-  .then(handleJsonResponse);
+    .catch( () => Promise.reject({ error: "network-error" }) )
+    .then(handleJsonResponse);
 }
 
 export function fetchWord() {
   return fetch("/api/word")
-  .catch( () => Promise.reject({ error: "network-error" }) )
-  .then(handleJsonResponse);
+    .catch( () => Promise.reject({ error: "network-error" }) )
+    .then(handleJsonResponse);
 }
+
 
 function handleJsonResponse(res) {
   if (!res.ok) {

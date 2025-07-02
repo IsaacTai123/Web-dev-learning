@@ -1,6 +1,6 @@
-import { fetchLogin, fetchSession, fetchWord, fetchWordUpdate } from "./services";
+import { fetchLogin, fetchLogout, fetchSession, fetchWord, fetchWordUpdate } from "./services";
 import { render } from "./view";
-import { state, updateState } from "./model";
+import { state, updateState, setWaiting, setError, clearStatus, clearAll } from "./model";
 
 export function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -8,10 +8,12 @@ export function attachLoginHandlers() {
       e.preventDefault();
 
       const username = document.querySelector(".login-input").value;
+      waitingRes();
 
       fetchLogin(username)
         .then( userInfo => {
-          updateState({ currentUser: userInfo.username, error: "", isLoggedIn: true });
+          clearStatus();
+          updateState({ currentUser: userInfo.username, isLoggedIn: true });
           return fetchWord();
         })
         .then( wordInfo => {
@@ -19,7 +21,7 @@ export function attachLoginHandlers() {
           render(state);
         })
         .catch( err => { 
-          updateState( { error: err.error } );
+          setError(err.error);
           render(state);
         });
     }
@@ -32,22 +34,46 @@ export function attachProfileHandlers() {
       e.preventDefault();
       const word = document.querySelector(".storedWord-input").value;
 
+      waitingRes();
+
       fetchWordUpdate(word)
         .then(() => fetchWord())
         .then( wordInfo => {
-          updateState({ storedWord: wordInfo.storedWord, error: "" })
+          clearStatus();
+          updateState({ storedWord: wordInfo.storedWord })
           render(state);
         })
         .catch( ({ status, error }) => { 
           if (status == 401 || error === "auth-missing") {
-            updateState({ currentUser: "", error: error, isLoggedIn: false });
+            clearAll();
+            setError(error);
             render(state);
             return;
           }
 
-          updateState({ error });
+          setError(error);
+          render(state);
+        });
+    } 
+
+    if (e.target.classList.contains("logout-btn")) {
+      e.preventDefault();
+      waitingRes("Logging out...");
+      
+      fetchLogout()
+        .then(() => { 
+          clearAll();
+          render(state);
+        })
+        .catch( err => {
+          setError(err.error);
           render(state);
         });
     } 
   });
+}
+
+function waitingRes(infoMsg) {
+  setWaiting(infoMsg);
+  render(state);
 }

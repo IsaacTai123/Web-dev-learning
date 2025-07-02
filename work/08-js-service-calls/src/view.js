@@ -7,12 +7,12 @@ export function render(state) {
 }
 
 function renderLoginView(state) {
-  const err = state.error;
+  const msg = state.isLoading ? state.info : state.error;
 
   const html = `
     <section class="login">
       <h2>Login Page</h2>
-      <p class="error-msg">${err ? err : ""}</p>
+      <p class="msg-info">${msg}</p>
       <form action="/login" method="POST">
         <label for="username">Username: </label>
         <input type="text" id="username" name="username" class="login-input"/>
@@ -28,7 +28,7 @@ function renderLoginView(state) {
 
 function renderProfileView(state) {
   const storedWord = state.storedWord;
-  const err = state.error;
+  const msg = state.isLoading ? state.info : state.error;
 
   const html = `
     <section class="logout">
@@ -39,7 +39,7 @@ function renderProfileView(state) {
 
     <section class="stored-word">
       <h2>Stored Word</h2>
-      <p class="error-msg">${err ? err : ""}</p>
+      <p class="msg-info">${msg}</p>
       <p>User: ${state.currentUser}, Stored Word: ${storedWord ? storedWord : '""'}</p>
       <form action="/update" method="POST">
         <input type="text" name="storedWord" class="storedWord-input"/>

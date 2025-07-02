@@ -2,20 +2,48 @@ const state = {
   currentUser: "",
   storedWord: "",
   error: "",
-  isLoggedIn: false
+  info: "",
+  isLoggedIn: false,
+  isLoading: false,
 }
 
 function updateState(newState) {
   Object.assign(state, newState);
 }
 
-function logout() {
+function clearAll() {
   updateState({
     currentUser: "",
     storedWord: "",
     isLoggedIn: false,
+    isLoading: false,
+    error: "",
+    info: "",
+  });
+}
+
+function setWaiting(infoMsg = "Processing...") {
+  updateState({
+    isLoading: true,
+    info: infoMsg,
     error: "",
   });
 }
 
-export { state, updateState, logout };
+function setError(errorMsg) {
+  updateState({
+    isLoading: false,
+    info: "",
+    error: errorMsg,
+  });
+}
+
+function clearStatus() {
+  updateState({
+    isLoading: false,
+    info: "",
+    error: "",
+  });
+}
+
+export { state, updateState, clearAll, setWaiting, setError, clearStatus };
