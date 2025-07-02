@@ -12,7 +12,7 @@ function renderLoginView(state) {
   const html = `
     <section class="login">
       <h2>Login Page</h2>
-      <p class="msg-info">${msg}</p>
+      <p class="info-msg">${msg}</p>
       <form action="/login" method="POST">
         <label for="username">Username: </label>
         <input type="text" id="username" name="username" class="login-input"/>
@@ -39,7 +39,7 @@ function renderProfileView(state) {
 
     <section class="stored-word">
       <h2>Stored Word</h2>
-      <p class="msg-info">${msg}</p>
+      <p class="info-msg">${msg}</p>
       <p>User: ${state.currentUser}, Stored Word: ${storedWord ? storedWord : '""'}</p>
       <form action="/update" method="POST">
         <input type="text" name="storedWord" class="storedWord-input"/>
@@ -47,7 +47,6 @@ function renderProfileView(state) {
       </form>
     </section>
   `;
-
 
   document.querySelector(".app").innerHTML = html;
 }

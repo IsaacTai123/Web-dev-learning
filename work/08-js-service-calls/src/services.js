@@ -4,15 +4,15 @@ export function fetchLogin(username) {
     headers: {
       'content-type': 'application/json',
     },
-    body: JSON.stringify( { username } ),
+    body: JSON.stringify({ username }),
   })
-  .catch( err => Promise.reject({ error: 'network-error', detail: err }) )
-  .then(handleJsonResponse);
+    .catch(err => Promise.reject({ error: 'network-error', detail: err }))
+    .then(handleJsonResponse);
 }
 
 export function fetchSession() {
   return fetch("/api/session", { method: "GET" })
-    .catch( err => 
+    .catch(err =>
       Promise.reject({ error: "network-error", detail: err })
     )
     .then(handleJsonResponse);
@@ -22,7 +22,7 @@ export function fetchLogout() {
   return fetch("/api/session", {
     method: "DELETE",
   })
-    .catch( () => Promise.reject({ error: "network-error" }) )
+    .catch(() => Promise.reject({ error: "network-error" }))
     .then(res => res.json());
 }
 
@@ -34,16 +34,15 @@ export function fetchWordUpdate(word) {
     },
     body: JSON.stringify({ word }),
   })
-    .catch( () => Promise.reject({ error: "network-error" }) )
+    .catch(() => Promise.reject({ error: "network-error" }))
     .then(handleJsonResponse);
 }
 
 export function fetchWord() {
   return fetch("/api/word")
-    .catch( () => Promise.reject({ error: "network-error" }) )
+    .catch(() => Promise.reject({ error: "network-error" }))
     .then(handleJsonResponse);
 }
-
 
 function handleJsonResponse(res) {
   if (!res.ok) {
