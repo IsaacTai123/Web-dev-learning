@@ -1,0 +1,48 @@
+.logout {
+	display: flex;
+	justify-content: end;
+	padding: 0.5rem;
+}
+
+.logout-btn {
+	background-color: rgb(226, 31, 34);
+	font-size: 1.2rem;
+	padding: 0.3rem;
+	cursor: pointer;
+}
+
+.stored-word {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	row-gap: 1rem;
+	height: 80vh;
+	text-align: center;
+}
+
+.stored-word h2 {
+	text-decoration: underline;
+	margin-bottom: 0.5rem;
+}
+
+.stored-word form {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.stored-word p {
+	font-size: 1.5rem;
+}
+
+.storedWord-input {
+	line-height: 1.5rem;
+	padding: 0 0.3rem;
+}
+
+.update-btn {
+	background-color: rgb(232, 200, 75);
+	font-size: 1.2rem;
+	padding: 0.3rem;
+	cursor: pointer;
+}
