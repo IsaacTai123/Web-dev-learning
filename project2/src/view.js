@@ -1,10 +1,8 @@
 export function render(state) {
   if (!state.isLoggedIn) {
-    console.log("login view");
-    renderLoginView(state);
+   renderLoginView(state);
     return;
   }
-  console.log("nothing happen");
 }
 
 function renderLoginView(state) {
