@@ -1,6 +1,24 @@
 import { render } from "./view";
-import { state } from "./model";
+import { state, stateUtils } from "./model";
 import { attachLoginHandlers } from "./handlers";
+import { fetchSession, fetchLogout } from "./services";
 
-render(state);
-attachLoginHandlers();
+function chackSessionOnLoaded() {
+  return fetchSession()
+    .then( userInfo => {
+      stateUtils.updateLoginState(userInfo.username);
+    })
+    .catch(() => {
+      stateUtils.resetLoginState();
+      fetchLogout();
+    });
+}
+
+function startApp() {
+  chackSessionOnLoaded().finally(() => {
+      render(state);
+      attachLoginHandlers();
+  });
+}
+
+startApp();

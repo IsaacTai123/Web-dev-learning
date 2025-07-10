@@ -5,13 +5,13 @@ const controllers = {};
 
 controllers.validateSession = (req, res) => {
   const { sid } = req.cookies;
-  const username = sid ? sessions.getSessionUser(sid) : "";
+  const username = sid ? sessions.getUsername(sid) : "";
   if (!sid || !username) {
     return res.status(401).json({ error : "auth-missing" });
   }
 
   res.json({ username });
-}
+};
 
 controllers.userRegister = (req, res) => {
   const { username } = req.body;
@@ -26,6 +26,16 @@ controllers.userRegister = (req, res) => {
 
   res.cookie("sid", sessions.addSession(username));
   res.json({ username });
-}
+};
+
+controllers.logoutUser = (req, res) => {
+  const { sid } = req.cookies;
+  const username = sid ? sessions.getUsername(sid) : "";
+  if (username) {
+    sessions.deleteSession(sid);
+  }
+  res.clearCookie("sid");
+  res.json({ wasLoggedIn: !!username});
+};
 
 module.exports = controllers;

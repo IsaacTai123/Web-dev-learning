@@ -5,8 +5,26 @@ export function fetchLogin(username) {
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ username }),
   })
-    .catch( () => Promise.reject({ error: "network-error" }))
+    .catch(handleNetworkError)
     .then(handleJsonResponse);
+}
+
+export function fetchSession() {
+  return fetch("/api/v1/auth/session")
+    .catch(handleNetworkError)
+    .then(handleJsonResponse);
+}
+
+export function fetchLogout() {
+  return fetch("/api/v1/auth/logout", {
+    method: "DELETE"
+  })
+    .catch(handleNetworkError)
+    .then(handleJsonResponse);
+}
+
+function handleNetworkError() {
+  return Promise.reject({ error: "network-error" })
 }
 
 function handleJsonResponse(res) {

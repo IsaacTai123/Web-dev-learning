@@ -1,8 +1,9 @@
 export function render(state) {
   if (!state.isLoggedIn) {
-   renderLoginView(state);
+    renderLoginView(state);
     return;
   }
+  renderChatView(state);
 }
 
 function renderLoginView(state) {
@@ -28,4 +29,43 @@ function renderLoginView(state) {
   `;
 
   document.querySelector(".app").innerHTML = html;
+}
+
+function renderChatView(state) {
+  const html = `
+    ${userListView(state.users)}
+    ${newMessageView()}
+  `;
+
+  document.querySelector(".app").innerHTML = html;
+}
+
+function userListView(userList) {
+  const lists = Object.values(userList).map(user => `
+        <li>
+          <div class="user">
+            <span class="username">${user}</span>
+          </div>
+        </li>
+      `).join(""); 
+
+  return `
+    <section class="users">
+      <h2>Online users</h2>
+      <span class="title">Users: </span>
+      <ul class="user-list">
+        ${lists}
+      </ul>
+    </section>`;
+}
+
+function newMessageView() {
+  return `
+    <div class="new-msg">
+      <label for="msg-input">Message:</label>
+      <input name="text" type="text" id="msg-input" class="msg-input"/>
+
+      <button type="button" class="send-btn">Send</button>
+    </div>
+  `;
 }
