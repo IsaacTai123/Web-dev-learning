@@ -4,7 +4,9 @@ const state = {
   isLoading: false,
   error: "",
   users: [],
-  messages: [],
+  channels: [],
+  messages: {},
+  currentChannel: "",
 };
 
 const stateUtils = {
@@ -28,8 +30,20 @@ const stateUtils = {
   isLoading() {
     state.error = "";
     state.isLoading = true;
-  }
+  },
 
+  updateMsg(channel, newMsg) {
+    state.currentChannel = channel;
+    state.messages[channel]?.push(newMsg);
+  },
+
+  updateChannel(channelList) {
+    state.channels = channelList;
+  },
+
+  updateUsers(userList) {
+    state.users = userList;
+  },
 };
 
 export { state, stateUtils };

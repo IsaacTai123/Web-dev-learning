@@ -33,15 +33,33 @@ function renderLoginView(state) {
 
 function renderChatView(state) {
   const html = `
+    ${channelListView(state.channels)}
     ${userListView(state.users)}
+    ${messagesView(state)}
     ${newMessageView()}
   `;
 
   document.querySelector(".app").innerHTML = html;
 }
 
+function channelListView(channels) {
+  const channelHTML = channels.map(channel => `
+      <li>
+        <button class="channel-btn">${channel}</button>
+      </li>
+    `).join("");
+  
+  return `
+    <section class="channels">
+      <ul>
+        ${channelHTML}
+      </ul>
+    </section>
+  `;
+}
+
 function userListView(userList) {
-  const lists = Object.values(userList).map(user => `
+  const usersHtml = Object.values(userList).map(user => `
         <li>
           <div class="user">
             <span class="username">${user}</span>
@@ -54,9 +72,28 @@ function userListView(userList) {
       <h2>Online users</h2>
       <span class="title">Users: </span>
       <ul class="user-list">
-        ${lists}
+        ${usersHtml}
       </ul>
     </section>`;
+}
+
+function messagesView(state) {
+  const messages = state.messages[state.currentChannel] || [];
+  const msgs = messages.map(({ sender, text, time }) => {
+    return `
+      <li>
+        <div class="message">
+          <span class="msg-time">${time}</span>
+          <div class="sender-info">
+              <img class="avatar" src="./images/${sender.toLowerCase()}.png" alt="${sender}'s Avatar">
+              <span class="username">${sender}</span>
+          </div>
+          <p>${text}</p>
+        </div>
+      </li>
+    `;
+  }).join('');
+  return `<ol class="messages">${msgs}</ol>`;
 }
 
 function newMessageView() {
@@ -65,7 +102,7 @@ function newMessageView() {
       <label for="msg-input">Message:</label>
       <input name="text" type="text" id="msg-input" class="msg-input"/>
 
-      <button type="button" class="send-btn">Send</button>
+      <button type="button" class="msg-send-btn">Send</button>
     </div>
   `;
 }

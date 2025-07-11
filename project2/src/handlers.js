@@ -1,6 +1,9 @@
 import { fetchLogin } from "./services";
+import { fetchLogin  } from "./services/authService";
 import { render } from "./view";
 import { state, stateUtils } from "./model";
+import { fetchOnlineUsers } from "./services/userService";
+import { fetchChannels } from "./services/channelService";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -12,6 +15,14 @@ function attachLoginHandlers() {
       fetchLogin(username)
         .then( ({ username }) => { 
           stateUtils.updateLoginState(username);
+          return fetchOnlineUsers();
+        })
+        .then( ({ onlineUsers }) => {
+          stateUtils.updateUsers(Object.keys(onlineUsers));
+          return fetchChannels()
+        })
+        .then( ({ channels }) => { 
+          stateUtils.updateChannel(channels);
           render(state);
         })
         .catch( ({ error }) => {

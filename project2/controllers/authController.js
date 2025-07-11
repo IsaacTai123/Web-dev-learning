@@ -3,14 +3,8 @@ const users = require("../models/users");
 
 const controllers = {};
 
-controllers.validateSession = (req, res) => {
-  const { sid } = req.cookies;
-  const username = sid ? sessions.getUsername(sid) : "";
-  if (!sid || !username) {
-    return res.status(401).json({ error : "auth-missing" });
-  }
-
-  res.json({ username });
+controllers.getSessionInfo = (req, res) => {
+  res.json({ username: req.username });
 };
 
 controllers.userRegister = (req, res) => {

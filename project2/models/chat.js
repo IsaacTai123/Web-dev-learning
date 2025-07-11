@@ -1,0 +1,26 @@
+"use strict";
+// structure:
+// {
+//   general: [
+//     { sender: "", text: "", time: ""}
+//   ],
+// }
+const messages = {};
+
+function getMessages(channel) {
+  return messages[channel] || [];
+}
+
+function addMessages(channel, { sender, text }) {
+  if (!messages[channel]) {
+    messages[channel] = [];
+  }
+  const newMsg = { sender, text, time: Date.now() };
+  messages[channel].push(newMsg);
+  return newMsg;
+}
+
+module.exports = {
+  getMessages,
+  addMessages,
+}

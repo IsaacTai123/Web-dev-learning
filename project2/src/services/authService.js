@@ -1,6 +1,7 @@
+import { handleJsonResponse, handleNetworkError } from "./utils";
 
 export function fetchLogin(username) {
-  return fetch("/api/v1/auth/login", {
+  return fetch("/api/v1/auth/session", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ username }),
@@ -16,22 +17,9 @@ export function fetchSession() {
 }
 
 export function fetchLogout() {
-  return fetch("/api/v1/auth/logout", {
+  return fetch("/api/v1/auth/session", {
     method: "DELETE"
   })
     .catch(handleNetworkError)
     .then(handleJsonResponse);
-}
-
-function handleNetworkError() {
-  return Promise.reject({ error: "network-error" })
-}
-
-function handleJsonResponse(res) {
-  if (!res.ok) {
-    return res.json().then( data => {
-      return Promise.reject({ status: res.status, error: data.error });
-    })
-  }
-  return res.json();
 }
