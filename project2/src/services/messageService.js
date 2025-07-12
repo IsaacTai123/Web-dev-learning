@@ -13,7 +13,9 @@ export function fetchSendMessage(channel, text) {
 }
 
 export function fetchChannelMessages(channel) {
-  return fetch(`/api/v1/channels/${channel}/messages`)
+  const targetChannel = channel || "general";
+
+  return fetch(`/api/v1/channels/${targetChannel}/messages`)
     .catch(handleNetworkError)
     .then(handleJsonResponse);
 }

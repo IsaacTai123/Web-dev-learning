@@ -15,6 +15,11 @@ controllers.addMessage = (req, res) => {
   res.json({ message: newMsg });
 }
 
+controllers.getMessage = (req, res) => {
+  const channel = req.params.channel;
+  res.json({ messages: messages.getMessages(channel) });
+}
+
 controllers.getChannelInfo = (_, res) => {
   const channelList = channelModel.getChannels();
   res.json({ channels: channelList });

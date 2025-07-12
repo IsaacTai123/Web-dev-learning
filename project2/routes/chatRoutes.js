@@ -10,5 +10,6 @@ router.get("/channels", chatController.getChannelInfo);
 router.get("/users/online", chatController.getOnlineUsers);
 router.post("/users/online", express.json(), chatController.addOnlineUsers);
 router.post("/channels/:channel/messages", express.json(), chatController.addMessage);
+router.get("/channels/:channel/messages", express.json(), chatController.getMessage);
 
 module.exports = router;

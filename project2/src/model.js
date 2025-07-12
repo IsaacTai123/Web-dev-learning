@@ -45,6 +45,18 @@ const stateUtils = {
     state.messages[channel].push(newMsg);
   },
 
+  loadExistMsg(channel, messages) {
+    if (!state.channels.includes(channel)) {
+      throw new Error("channel not exist");
+    };
+
+    if (!Array.isArray(messages)) {
+      throw new Error("Messages must be an array");
+    }
+
+    state.messages[channel] = messages;
+  },
+
   updateChannel(channelList) {
     state.channels = channelList;
   },

@@ -4,6 +4,7 @@ import { render } from "./view";
 import { state, stateUtils } from "./model";
 import { fetchOnlineUsers } from "./services/userService";
 import { fetchChannels } from "./services/channelService";
+import { fetchChannelMessages } from "./services/messageService";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -21,8 +22,12 @@ function attachLoginHandlers() {
           stateUtils.updateUsers(Object.keys(onlineUsers));
           return fetchChannels()
         })
-        .then( ({ channels }) => { 
+        .then( ({ channels }) => {
           stateUtils.updateChannel(channels);
+          return fetchChannelMessages();
+        })
+        .then( ({ messages }) => {
+          stateUtils.loadExistMsg(state.currentChannel, messages);
           render(state);
         })
         .catch( ({ error }) => {

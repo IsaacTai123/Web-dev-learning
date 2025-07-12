@@ -4,6 +4,7 @@ import { attachChatHandlers, attachLoginHandlers } from "./handlers";
 import { fetchSession, fetchLogout } from "./services/authService";
 import { fetchOnlineUsers } from "./services/userService";
 import { fetchChannels } from "./services/channelService";
+import { fetchChannelMessages } from "./services/messageService";
 
 function chackSessionOnLoaded() {
   return fetchSession()
@@ -13,9 +14,13 @@ function chackSessionOnLoaded() {
     })
     .then( ({ onlineUsers }) => {
       stateUtils.updateUsers(Object.keys(onlineUsers));
-      return fetchChannels()
+      return fetchChannels();
     })
-    .then( ({ channels }) => stateUtils.updateChannel(channels))
+    .then( ({ channels }) => {
+      stateUtils.updateChannel(channels);
+      return fetchChannelMessages();
+    })
+    .then( ({ messages }) => stateUtils.loadExistMsg(state.currentChannel, messages))
     .catch(() => {
       stateUtils.resetLoginState();
       fetchLogout();
