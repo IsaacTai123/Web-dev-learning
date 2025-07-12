@@ -93,7 +93,12 @@ function messagesView(state) {
       </li>
     `;
   }).join('');
-  return `<ol class="messages">${msgs}</ol>`;
+
+  return `
+    <section class="msg-area">
+      <ol class="messages">${msgs}</ol>
+    </section>
+  `;
 }
 
 function newMessageView() {

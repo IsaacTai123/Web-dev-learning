@@ -6,7 +6,7 @@ const state = {
   users: [],
   channels: [],
   messages: {},
-  currentChannel: "",
+  currentChannel: "general",
 };
 
 const stateUtils = {
@@ -32,9 +32,17 @@ const stateUtils = {
     state.isLoading = true;
   },
 
+  // Check if channel exist in channel list, if not don't do anything
   updateMsg(channel, newMsg) {
+    if (!state.channels.includes(channel)) {
+      throw new Error("channel not exist");
+    };
     state.currentChannel = channel;
-    state.messages[channel]?.push(newMsg);
+
+    if (!state.messages[channel]) {
+      state.messages[channel] = [];
+    }
+    state.messages[channel].push(newMsg);
   },
 
   updateChannel(channelList) {

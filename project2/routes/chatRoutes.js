@@ -8,6 +8,6 @@ const sessionChecker = require("../middleware/middlewares");
 router.use("/", sessionChecker);
 router.get("/channels", chatController.getChannelInfo);
 router.get("/users/online", chatController.getOnlineUsers);
-router.post("/channel/:channel/messages", express.json(), chatController.addMessage);
+router.post("/channels/:channel/messages", express.json(), chatController.addMessage);
 
 module.exports = router;

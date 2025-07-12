@@ -1,6 +1,6 @@
 import { render } from "./view";
 import { state, stateUtils } from "./model";
-import { attachLoginHandlers } from "./handlers";
+import { attachChatHandlers, attachLoginHandlers } from "./handlers";
 import { fetchSession, fetchLogout } from "./services/authService";
 import { fetchOnlineUsers } from "./services/userService";
 import { fetchChannels } from "./services/channelService";
@@ -26,6 +26,7 @@ function startApp() {
   chackSessionOnLoaded().finally(() => {
       render(state);
       attachLoginHandlers();
+      attachChatHandlers();
   });
 }
 
