@@ -17,7 +17,7 @@ const stateUtils = {
   },
 
   updateError(errorMsg) {
-    state.error = errorMsg;
+    state.error = errorMsg || "unknown-error";
     state.isLoading = false;
   },
 

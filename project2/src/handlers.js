@@ -2,9 +2,10 @@ import { fetchLogin  } from "./services/authService";
 import { fetchSendMessage } from "./services/messageService";
 import { render } from "./view";
 import { state, stateUtils } from "./model";
-import { fetchOnlineUsers } from "./services/userService";
+import {  fetchRegisterOnlineUser } from "./services/userService";
 import { fetchChannels } from "./services/channelService";
 import { fetchChannelMessages } from "./services/messageService";
+import { startPolling } from "./polling";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -16,7 +17,7 @@ function attachLoginHandlers() {
       fetchLogin(username)
         .then( ({ username, time }) => { 
           stateUtils.updateLoginState(username);
-          return fetchOnlineUsers(username, time);
+          return fetchRegisterOnlineUser(username, time);
         })
         .then( ({ onlineUsers }) => {
           stateUtils.updateUsers(Object.keys(onlineUsers));
@@ -29,6 +30,7 @@ function attachLoginHandlers() {
         .then( ({ messages }) => {
           stateUtils.loadExistMsg(state.currentChannel, messages);
           render(state);
+          startPolling();
         })
         .catch( ({ error }) => {
           stateUtils.updateError(error);

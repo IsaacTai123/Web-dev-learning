@@ -33,10 +33,12 @@ function renderLoginView(state) {
 
 function renderChatView(state) {
   const html = `
-    ${channelListView(state.channels)}
-    ${userListView(state.users)}
-    ${messagesView(state)}
-    ${newMessageView()}
+    <div class="chat-view">
+      ${channelListView(state.channels)}
+      ${onlineUsersListView(state.users)}
+      ${messagesView(state)}
+      ${newMessageView()}
+    </div>
   `;
 
   document.querySelector(".app").innerHTML = html;
@@ -58,15 +60,26 @@ function channelListView(channels) {
   `;
 }
 
-function userListView(userList) {
-  const usersHtml = Object.values(userList).map(user => `
-        <li>
-          <div class="user">
-            <span class="username">${user}</span>
-          </div>
-        </li>
-      `).join(""); 
+export function renderOnlineUsers(state) {
+  const usersHTML = generateUserList(state.users);
+  const userListEl = document.querySelector(".user-list");
+  if (userListEl && userListEl.innerHTML !== usersHTML) {
+    userListEl.innerHTML = usersHTML;
+  }
+}
 
+function generateUserList(userList) {
+  return Object.values(userList).map(user => `
+      <li>
+        <div class="user">
+          <span class="username">${user}</span>
+        </div>
+      </li>
+    `).join(""); 
+}
+
+function onlineUsersListView(userList) {
+  const usersHtml = generateUserList(userList);
   return `
     <section class="users">
       <h2>Online users</h2>
@@ -77,7 +90,15 @@ function userListView(userList) {
     </section>`;
 }
 
-function messagesView(state) {
+export function renderMessages(state) {
+  const msgsHTML = generateMessages(state);
+  const msgAreaEl = document.querySelector(".message-area");
+  if (msgAreaEl && msgAreaEl.innerHTML !== msgsHTML) {
+    msgAreaEl.innerHTML = msgsHTML;
+  }
+}
+
+function generateMessages(state) {
   const messages = state.messages[state.currentChannel] || [];
   const msgs = messages.map(({ sender, text, time }) => {
     return `
@@ -94,9 +115,16 @@ function messagesView(state) {
     `;
   }).join('');
 
+  return `<ol class="message-list">${msgs}</ol>`
+}
+
+function messagesView(state) {
+  const infoHtml = state.error ? `<p class="info-msg"}>${state.error}</p>` : "";
+
   return `
-    <section class="msg-area">
-      <ol class="messages">${msgs}</ol>
+    <section class="message-area">
+      ${infoHtml}
+      ${generateMessages(state)}
     </section>
   `;
 }
