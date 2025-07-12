@@ -1,17 +1,19 @@
 "use strict";
 
-const onlineUsers = {}; // { "isaac": true }
+const onlineUsers = {}; // { "isaac": loginTime }
 
-function addOnlineUser(username) {
-  onlineUsers.add(username);
+function addOnlineUser(username, time) {
+  if (!onlineUsers[username]) {
+    onlineUsers[username] = time;
+  }
 }
 
 function removeOnlineUser(username) {
-  onlineUsers.delete(username);
+  delete onlineUsers[username];
 }
 
 function isUserOnline(username) {
-  return onlineUsers.has(username);
+  return !!onlineUsers[username];
 }
 
 function getOnlineUsers() {

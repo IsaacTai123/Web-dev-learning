@@ -13,9 +13,9 @@ function attachLoginHandlers() {
       const username = document.querySelector(".login-input").value;
       
       fetchLogin(username)
-        .then( ({ username }) => { 
+        .then( ({ username, time }) => { 
           stateUtils.updateLoginState(username);
-          return fetchOnlineUsers();
+          return fetchOnlineUsers(username, time);
         })
         .then( ({ onlineUsers }) => {
           stateUtils.updateUsers(Object.keys(onlineUsers));

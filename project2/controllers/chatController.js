@@ -24,4 +24,10 @@ controllers.getOnlineUsers = (_, res) => {
   res.json({ onlineUsers: onlineUsers.getOnlineUsers() });
 }
 
+controllers.addOnlineUsers = (req, res) => {
+  const { username, time } = req.body;
+  onlineUsers.addOnlineUser(username, time);
+  res.json({ onlineUsers: onlineUsers.getOnlineUsers() });
+}
+
 module.exports = controllers;
