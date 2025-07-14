@@ -34,6 +34,7 @@ function renderLoginView(state) {
 function renderChatView(state) {
   const html = `
     <div class="chat-view">
+      ${logoutView()}
       ${channelListView(state.channels)}
       ${onlineUsersListView(state.users)}
       ${messagesView(state)}
@@ -42,6 +43,14 @@ function renderChatView(state) {
   `;
 
   document.querySelector(".app").innerHTML = html;
+}
+
+function logoutView() {
+  return `
+    <nav class="logout">
+      <button class="logout-btn">Logout</button>
+    </nav>
+  `;
 }
 
 function channelListView(channels) {

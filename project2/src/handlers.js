@@ -1,11 +1,11 @@
-import { fetchLogin  } from "./services/authService";
+import { fetchLogin, fetchLogout  } from "./services/authService";
 import { fetchSendMessage } from "./services/messageService";
 import { render } from "./view";
 import { state, stateUtils } from "./model";
-import {  fetchRegisterOnlineUser } from "./services/userService";
+import { fetchRegisterOnlineUser } from "./services/userService";
 import { fetchChannels } from "./services/channelService";
 import { fetchChannelMessages } from "./services/messageService";
-import { startPolling } from "./polling";
+import { startPolling, stopPolling } from "./polling";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -57,7 +57,21 @@ function attachChatHandlers() {
           render(state);
         });
     }
+
+    if (e.target.classList.contains("logout-btn")) {
+      fetchLogout()
+        .then(() => {
+          stateUtils.resetLoginState();
+          stopPolling();
+          render(state);
+        })
+        .catch(({ error }) => {
+          stateUtils.updateError(error);
+          render(state);
+        });
+    }
   });
 }
+
 
 export { attachLoginHandlers, attachChatHandlers };

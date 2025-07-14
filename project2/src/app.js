@@ -5,9 +5,9 @@ import { fetchSession, fetchLogout } from "./services/authService";
 import { fetchRegisterOnlineUser } from "./services/userService";
 import { fetchChannels } from "./services/channelService";
 import { fetchChannelMessages } from "./services/messageService";
-import { startPolling } from "./polling";
+import { startPolling, stopPolling } from "./polling";
 
-function chackSessionOnLoaded() {
+function checkSessionOnLoaded() {
   return fetchSession()
     .then( userInfo => {
       stateUtils.updateLoginState(userInfo.username);
@@ -23,20 +23,23 @@ function chackSessionOnLoaded() {
     })
     .then( ({ messages }) => {
       stateUtils.loadExistMsg(state.currentChannel, messages);
+      startPolling();
     })
     .catch(() => {
       stateUtils.resetLoginState();
+      stopPolling();
       fetchLogout();
+      throw new Error("Session failed");
     });
 }
 
 function startApp() {
-  chackSessionOnLoaded().finally(() => {
+  checkSessionOnLoaded().finally(() => {
       render(state);
-      attachLoginHandlers();
+      attachLoginHandlers()
       attachChatHandlers();
       startPolling();
-  });
+    });
 }
 
 startApp();

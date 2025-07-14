@@ -6,14 +6,11 @@ import { render, renderOnlineUsers, renderMessages } from "./view";
 let pollingId = null;
 
 export function startPolling() {
-  if (pollingId) {
-    clearInterval(pollingId);
-  }
+  stopPolling();
 
   pollingId = setInterval(() => {
     fetchChannelMessages()
       .then( ({ messages }) => {
-        stateUtils.updateLoginState();
         stateUtils.loadExistMsg(state.currentChannel, messages);
         return fetchOnlineUsers();
       })
@@ -27,6 +24,13 @@ export function startPolling() {
         renderWithInputText();
       });
   }, 5000);
+}
+
+export function stopPolling() {
+  if (pollingId !== null) {
+    clearInterval(pollingId);
+    pollingId = null;
+  }
 }
 
 function renderWithInputText() {
