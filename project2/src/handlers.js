@@ -20,7 +20,7 @@ function attachLoginHandlers() {
           return fetchRegisterOnlineUser(username, time);
         })
         .then( ({ onlineUsers }) => {
-          stateUtils.updateUsers(Object.keys(onlineUsers));
+          stateUtils.reloadOnlineUsers(Object.keys(onlineUsers));
           return fetchChannels()
         })
         .then( ({ channels }) => {
@@ -32,7 +32,7 @@ function attachLoginHandlers() {
           render(state);
           startPolling();
         })
-        .catch( ({ error }) => {
+        .catch( (error) => {
           stateUtils.updateError(error);
           render(state);
         });

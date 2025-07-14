@@ -1,5 +1,6 @@
 const sessions = require("../models/session");
 const users = require("../models/users");
+const onlineUsers = require("../models/onlineUsers");
 
 const controllers = {};
 
@@ -27,6 +28,7 @@ controllers.logoutUser = (req, res) => {
   const username = sid ? sessions.getUsername(sid) : "";
   if (username) {
     sessions.deleteSession(sid);
+    onlineUsers.removeOnlineUser(username);
   }
   res.clearCookie("sid");
   res.json({ wasLoggedIn: !!username});

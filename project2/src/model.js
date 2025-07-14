@@ -16,8 +16,11 @@ const stateUtils = {
     state.error = "";
   },
 
-  updateError(errorMsg) {
-    state.error = errorMsg || "unknown-error";
+  updateError({status = 0, error = "unknown-error"}) {
+    if (status === 401) {
+      stateUtils.resetLoginState();
+    }
+    state.error = error;
     state.isLoading = false;
   },
 
@@ -25,9 +28,11 @@ const stateUtils = {
     state.isLoggedIn = false;
     state.currentUser = "";
     state.error = "";
+    state.isLoading = false;
+    state.currentChannel = "general";
   },
 
-  isLoading() {
+  setLoading() {
     state.error = "";
     state.isLoading = true;
   },
@@ -37,7 +42,6 @@ const stateUtils = {
     if (!state.channels.includes(channel)) {
       throw new Error("channel not exist");
     };
-    state.currentChannel = channel;
 
     if (!state.messages[channel]) {
       state.messages[channel] = [];
@@ -55,13 +59,14 @@ const stateUtils = {
     }
 
     state.messages[channel] = messages;
+    state.currentChannel = channel;
   },
 
   updateChannel(channelList) {
     state.channels = channelList;
   },
 
-  updateUsers(userList) {
+  reloadOnlineUsers(userList) {
     state.users = userList;
   },
 };

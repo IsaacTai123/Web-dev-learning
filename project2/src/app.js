@@ -14,7 +14,7 @@ function checkSessionOnLoaded() {
       return fetchRegisterOnlineUser();
     })
     .then( ({ onlineUsers }) => {
-      stateUtils.updateUsers(Object.keys(onlineUsers));
+      stateUtils.reloadOnlineUsers(Object.keys(onlineUsers));
       return fetchChannels();
     })
     .then( ({ channels }) => {
@@ -28,8 +28,6 @@ function checkSessionOnLoaded() {
     .catch(() => {
       stateUtils.resetLoginState();
       stopPolling();
-      fetchLogout();
-      throw new Error("Session failed");
     });
 }
 
@@ -38,7 +36,6 @@ function startApp() {
       render(state);
       attachLoginHandlers()
       attachChatHandlers();
-      startPolling();
     });
 }
 
