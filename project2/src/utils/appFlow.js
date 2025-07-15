@@ -1,0 +1,59 @@
+import { state, stateUtils } from "../model";
+import { startPolling, stopPolling } from "./polling";
+import { fetchChannelMessages } from "../services/messageService";
+import { fetchChannels } from "../services/channelService";
+import { fetchRegisterOnlineUser, fetchOnlineUsers } from "../services/userService"
+import { render, renderMessages, renderOnlineUsers  } from "../view";
+import { handleAPIError } from "./errorHandler";
+
+export function initializeUserSession(username) {
+    stateUtils.updateLoginState(username);
+    return fetchRegisterOnlineUser(username)
+      .then(syncAllFromServer)
+      .then(() => startMessageUserPolling());
+}
+
+export function handleLogoutFlow(error, reload = false) {
+  stateUtils.resetLoginState();
+  if (!reload) {
+    stateUtils.updateError(error);
+  }
+  stopPolling();
+}
+
+export function syncMsgsOnlineUsers() {
+  return fetchChannelMessages()
+      .then( ({ messages }) => {
+        stateUtils.loadExistMsg(state.currentChannel, messages);
+        return fetchOnlineUsers();
+      })
+      .then( ({ onlineUsers }) => {
+        stateUtils.loadOnlineUsers(Object.keys(onlineUsers));
+        return Promise.resolve();
+      })
+}
+
+function syncAllFromServer() {
+  return fetchChannels()
+    .then( ({ channels }) => {
+      stateUtils.updateChannel(channels);
+    })
+    .then(syncMsgsOnlineUsers);
+}
+
+export function startMessageUserPolling() {
+  startPolling(syncMsgsOnlineUsers, {
+    onSuccess: () => {
+      renderOnlineUsers(state);
+      renderMessages(state);
+    },
+    onError: (error) => {
+      if (error.status === 401) {
+        handleLogoutFlow(error);
+      } else {
+        stateUtils.updateError(error);
+      }
+      render(state);
+    }
+  })
+}

@@ -1,34 +1,13 @@
 import { render } from "./view";
-import { state, stateUtils } from "./model";
+import { state } from "./model";
 import { attachChatHandlers, attachLoginHandlers } from "./handlers";
-import { fetchSession, fetchLogout } from "./services/authService";
-import { fetchRegisterOnlineUser } from "./services/userService";
-import { fetchChannels } from "./services/channelService";
-import { fetchChannelMessages } from "./services/messageService";
-import { startPolling, stopPolling } from "./polling";
+import { fetchSession } from "./services/authService";
+import { initializeUserSession, handleLogoutFlow } from "./utils/appFlow";
 
 function checkSessionOnLoaded() {
   return fetchSession()
-    .then( userInfo => {
-      stateUtils.updateLoginState(userInfo.username);
-      return fetchRegisterOnlineUser();
-    })
-    .then( ({ onlineUsers }) => {
-      stateUtils.reloadOnlineUsers(Object.keys(onlineUsers));
-      return fetchChannels();
-    })
-    .then( ({ channels }) => {
-      stateUtils.updateChannel(channels);
-      return fetchChannelMessages();
-    })
-    .then( ({ messages }) => {
-      stateUtils.loadExistMsg(state.currentChannel, messages);
-      startPolling();
-    })
-    .catch(() => {
-      stateUtils.resetLoginState();
-      stopPolling();
-    });
+    .then(({ username }) => initializeUserSession(username))
+    .catch((err) => handleLogoutFlow(err, true));
 }
 
 function startApp() {

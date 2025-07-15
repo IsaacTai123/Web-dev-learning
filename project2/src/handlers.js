@@ -2,10 +2,7 @@ import { fetchLogin, fetchLogout  } from "./services/authService";
 import { fetchSendMessage } from "./services/messageService";
 import { render } from "./view";
 import { state, stateUtils } from "./model";
-import { fetchRegisterOnlineUser } from "./services/userService";
-import { fetchChannels } from "./services/channelService";
-import { fetchChannelMessages } from "./services/messageService";
-import { startPolling, stopPolling } from "./polling";
+import { initializeUserSession, handleLogoutFlow } from "./utils/appFlow";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -15,27 +12,9 @@ function attachLoginHandlers() {
       const username = document.querySelector(".login-input").value;
       
       fetchLogin(username)
-        .then( ({ username, time }) => { 
-          stateUtils.updateLoginState(username);
-          return fetchRegisterOnlineUser(username, time);
-        })
-        .then( ({ onlineUsers }) => {
-          stateUtils.reloadOnlineUsers(Object.keys(onlineUsers));
-          return fetchChannels()
-        })
-        .then( ({ channels }) => {
-          stateUtils.updateChannel(channels);
-          return fetchChannelMessages();
-        })
-        .then( ({ messages }) => {
-          stateUtils.loadExistMsg(state.currentChannel, messages);
-          render(state);
-          startPolling();
-        })
-        .catch( (error) => {
-          stateUtils.updateError(error);
-          render(state);
-        });
+        .then( ({ username}) => initializeUserSession(username))
+        .catch((err) => stateUtils.updateError(err))
+        .finally(() => render(state));
     }
   })
 }
@@ -48,30 +27,17 @@ function attachChatHandlers() {
       // TODO: show processing
 
       fetchSendMessage(state.currentChannel, msg)
-        .then(({ message }) => {
-          stateUtils.updateMsg(state.currentChannel, message);
-          render(state);
-        })
-        .catch((error) => {
-          stateUtils.updateError(error);
-          render(state);
-        });
+        .then(({ message }) => stateUtils.updateMsg(state.currentChannel, message))
+        .catch((err) => stateUtils.updateError(err))
+        .finally(() => render(state));
     }
 
     if (e.target.classList.contains("logout-btn")) {
       fetchLogout()
-        .then(() => {
-          stateUtils.resetLoginState();
-          stopPolling();
-          render(state);
-        })
-        .catch(({ error }) => {
-          stateUtils.updateError(error);
-          render(state);
-        });
+        .catch((err) => handleLogoutFlow(err))
+        .finally(() => render(state));
     }
   });
 }
-
 
 export { attachLoginHandlers, attachChatHandlers };

@@ -30,8 +30,8 @@ controllers.getOnlineUsers = (_, res) => {
 }
 
 controllers.addOnlineUsers = (req, res) => {
-  const { username, time } = req.body;
-  onlineUsers.addOnlineUser(username, time);
+  const { username } = req.body;
+  onlineUsers.addOnlineUser(username);
   res.json({ onlineUsers: onlineUsers.getOnlineUsers() });
 }
 

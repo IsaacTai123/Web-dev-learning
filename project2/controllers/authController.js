@@ -20,7 +20,7 @@ controllers.userRegister = (req, res) => {
   }
 
   res.cookie("sid", sessions.addSession(username));
-  res.json({ username, time: Date.now() });
+  res.json({ username });
 };
 
 controllers.logoutUser = (req, res) => {

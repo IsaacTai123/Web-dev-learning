@@ -66,7 +66,7 @@ const stateUtils = {
     state.channels = channelList;
   },
 
-  reloadOnlineUsers(userList) {
+  loadOnlineUsers(userList) {
     state.users = userList;
   },
 };
