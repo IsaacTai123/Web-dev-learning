@@ -4,13 +4,15 @@ import { fetchChannelMessages } from "../services/messageService";
 import { fetchChannels } from "../services/channelService";
 import { fetchRegisterOnlineUser, fetchOnlineUsers } from "../services/userService"
 import { render, renderMessages, renderOnlineUsers  } from "../view";
-import { handleAPIError } from "./errorHandler";
 
 export function initializeUserSession(username) {
-    stateUtils.updateLoginState(username);
-    return fetchRegisterOnlineUser(username)
+  stateUtils.updateLoginState(username);
+  
+  return withLoading("loading online users and messages...", () => 
+    fetchRegisterOnlineUser(username)
       .then(syncAllFromServer)
-      .then(() => startMessageUserPolling());
+      .then(() => startMessageUserPolling())
+  );
 }
 
 export function handleLogoutFlow(error, reload = false) {
@@ -23,14 +25,14 @@ export function handleLogoutFlow(error, reload = false) {
 
 export function syncMsgsOnlineUsers() {
   return fetchChannelMessages()
-      .then( ({ messages }) => {
-        stateUtils.loadExistMsg(state.currentChannel, messages);
-        return fetchOnlineUsers();
-      })
-      .then( ({ onlineUsers }) => {
-        stateUtils.loadOnlineUsers(Object.keys(onlineUsers));
-        return Promise.resolve();
-      })
+    .then( ({ messages }) => {
+      stateUtils.loadExistMsg(state.currentChannel, messages);
+      return fetchOnlineUsers();
+    })
+    .then( ({ onlineUsers }) => {
+      stateUtils.loadOnlineUsers(Object.keys(onlineUsers));
+      return Promise.resolve();
+    })
 }
 
 function syncAllFromServer() {
@@ -56,4 +58,21 @@ export function startMessageUserPolling() {
       render(state);
     }
   })
+}
+
+export function withLoading(msg, promiseFn) {
+  startLoading(msg);
+
+  return promiseFn()
+    .finally(() => stopLoading());
+}
+
+function startLoading(msg) {
+  stateUtils.setLoading(msg);
+  render(state);
+}
+
+function stopLoading() {
+  stateUtils.clearLoading();
+  render(state);
 }

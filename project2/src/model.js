@@ -2,6 +2,7 @@ const state = {
   currentUser: "",
   isLoggedIn: false,
   isLoading: false,
+  loadingMsg: "",
   error: "",
   users: [],
   channels: [],
@@ -21,20 +22,24 @@ const stateUtils = {
       stateUtils.resetLoginState();
     }
     state.error = error;
-    state.isLoading = false;
   },
 
   resetLoginState() {
     state.isLoggedIn = false;
     state.currentUser = "";
     state.error = "";
-    state.isLoading = false;
     state.currentChannel = "general";
   },
 
-  setLoading() {
+  setLoading(msg = "loading...") {
     state.error = "";
     state.isLoading = true;
+    state.loadingMsg = msg;
+  },
+
+  clearLoading() {
+    state.isLoading = false;
+    state.loadingMsg = "";
   },
 
   // Check if channel exist in channel list, if not don't do anything

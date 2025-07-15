@@ -9,7 +9,7 @@ export function render(state) {
 function renderLoginView(state) {
   let msgHtml = "";
   if (state.isLoading) {
-    msgHtml = `<div class="spinner"></div>`;
+    msgHtml = `<div class="spinner">${state.loadingMsg}</div>`;
   } else if (state.error) {
     msgHtml = `<p class="info-msg"}">${state.error}</p>`
   }
@@ -32,7 +32,13 @@ function renderLoginView(state) {
 }
 
 function renderChatView(state) {
+  let msgHtml = "";
+  if (state.isLoading) {
+    msgHtml = `<div class="spinner">${state.loadingMsg}</div>`;
+  }
+
   const html = `
+    ${msgHtml}
     <div class="chat-view">
       ${logoutView()}
       ${channelListView(state.channels)}

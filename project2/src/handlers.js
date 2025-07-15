@@ -2,7 +2,7 @@ import { fetchLogin, fetchLogout  } from "./services/authService";
 import { fetchSendMessage } from "./services/messageService";
 import { render } from "./view";
 import { state, stateUtils } from "./model";
-import { initializeUserSession, handleLogoutFlow } from "./utils/appFlow";
+import { initializeUserSession, handleLogoutFlow, withLoading } from "./utils/appFlow";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -10,11 +10,10 @@ function attachLoginHandlers() {
       e.preventDefault();
 
       const username = document.querySelector(".login-input").value;
-      
-      fetchLogin(username)
-        .then( ({ username}) => initializeUserSession(username))
-        .catch((err) => stateUtils.updateError(err))
-        .finally(() => render(state));
+
+      withLoading("handling login request...", () => fetchLogin(username))
+        .then( ({ username }) => initializeUserSession(username))
+        .catch((err) => stateUtils.updateError(err));
     }
   })
 }
@@ -24,12 +23,10 @@ function attachChatHandlers() {
     if (e.target.classList.contains("msg-send-btn")) {
       const msg = document.querySelector(".msg-input").value;
 
-      // TODO: show processing
-
-      fetchSendMessage(state.currentChannel, msg)
+      withLoading("sending message...", () => fetchSendMessage(state.currentChannel, msg)
         .then(({ message }) => stateUtils.updateMsg(state.currentChannel, message))
         .catch((err) => stateUtils.updateError(err))
-        .finally(() => render(state));
+      );
     }
 
     if (e.target.classList.contains("logout-btn")) {
