@@ -1,3 +1,10 @@
+import { 
+  escapeHTML, 
+  shouldShowTime,
+  formatTime,
+  setAvatarFallback,
+} from "./utils/utils";
+
 export function render(state) {
   if (!state.isLoggedIn) {
     renderLoginView(state);
@@ -40,15 +47,20 @@ function renderChatView(state) {
   const html = `
     ${msgHtml}
     <div class="chat-view">
-      ${logoutView()}
-      ${channelListView(state.channels)}
-      ${onlineUsersListView(state.users)}
-      ${messagesView(state)}
-      ${newMessageView()}
+      <aside class="chat-sidebar">
+        ${logoutView()}
+        ${channelListView(state.channels)}
+        ${onlineUsersListView(state.users)}
+      </aside>
+      <main class="chat-main">
+        ${messagesView(state)}
+        ${newMessageView()}
+      </main>
     </div>
   `;
 
   document.querySelector(".app").innerHTML = html;
+  setAvatarFallback();
 }
 
 function logoutView() {
@@ -97,8 +109,7 @@ function onlineUsersListView(userList) {
   const usersHtml = generateUserList(userList);
   return `
     <section class="users">
-      <h2>Online users</h2>
-      <span class="title">Users: </span>
+      <h2>Online Users</h2>
       <ul class="user-list">
         ${usersHtml}
       </ul>
@@ -115,17 +126,26 @@ export function renderMessages(state) {
 
 function generateMessages(state) {
   const messages = state.messages[state.currentChannel] || [];
+  let prevTime = 0;
+
   const msgs = messages.map(({ sender, text, time }) => {
+    let timeHTML = "";
+
+    if (shouldShowTime(time, prevTime)) {
+      timeHTML = `<li class="msg-time">${formatTime(time)}</li>`;
+      prevTime = time;
+    }
+
+    const self = (state.currentUser === sender) ? "self" : "";
+
     return `
-      <li>
-        <div class="message">
-          <span class="msg-time">${time}</span>
-          <div class="sender-info">
-              <img class="avatar" src="./images/${sender.toLowerCase()}.png" alt="${sender}'s Avatar">
-              <span class="username">${sender}</span>
-          </div>
-          <p>${text}</p>
+      ${timeHTML}
+      <li class="message ${self}">
+        <div class="sender-info">
+            <img class="avatar" src="./images/${sender.toLowerCase()}.png" alt="${sender}'s Avatar">
+            <span class="username">${sender}</span>
         </div>
+        <p>${escapeHTML(text)}</p>
       </li>
     `;
   }).join('');
@@ -147,10 +167,10 @@ function messagesView(state) {
 function newMessageView() {
   return `
     <div class="new-msg">
-      <label for="msg-input">Message:</label>
-      <input name="text" type="text" id="msg-input" class="msg-input"/>
+      <input name="text" type="text" id="msg-input" class="msg-input" placeholder="message..." aria-label="msg-input"/>
 
       <button type="button" class="msg-send-btn">Send</button>
     </div>
   `;
 }
+

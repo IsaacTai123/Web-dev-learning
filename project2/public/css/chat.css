@@ -1,0 +1,207 @@
+.chat-view {
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+}
+
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: #f4f4f4;
+  border-right: 1px solid;
+}
+
+/* nav */
+.logout {
+	display: flex;
+	justify-content: end;
+  margin-bottom: 1.5rem;
+}
+
+.logout-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background-color: #ddd;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background-color: #ccc;
+}
+
+/* Channel Section */
+.channels {
+  margin-bottom: 2rem;
+}
+
+.channels ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.channel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid transparent;
+  background-color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.channel-btn:hover {
+  background-color: sienna;
+  color: #fff;
+}
+
+/* Online Users Section */
+.users {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.users h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.user-list {
+	list-style: none;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+}
+
+.user {
+	padding: 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.username {
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Main Message Section */
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100vh;
+  background-color: #121212;
+  color: #c5f5c5;
+  padding: 1rem;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.message-area {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  list-style: none;
+}
+
+.message {
+  align-self: flex-start;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.message.self {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.msg-time {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 0.3rem;
+}
+
+.sender-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.self .sender-info {
+  justify-content: end;
+}
+
+.sender-info .avatar {
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+}
+
+.message .username {
+  font-weight: bold;
+  color: #9fe89f;
+}
+
+.message p {
+  margin: 0;
+  white-space: pre-wrap;
+  color: #e0ffe0;
+  padding: 0.2rem;
+  border: 1px solid #333;
+  background-color: #1f1f1f;
+  border-radius: 6px;
+}
+
+/* Send New Msg */
+.new-msg {
+	display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #1a1a1a;
+  padding: 0.5rem 0.5rem;
+  border-top: 1px solid #333;
+}
+
+.msg-input {
+  flex: 1;
+	padding: 0.5rem;
+  background-color: #0d0d0d;
+  border: 1px solid #444;
+  color: #9fff9f;
+  font-family: 'Courier New', monospace;
+  border-radius: 4px;
+  font-family: inherit;
+  outline: none;
+}
+
+.msg-send-btn {
+	padding: 0.5rem 1rem;
+	background-color: #2f2f2f;
+  color: #9fff9f;
+  font-family: inherit;
+  border: 1px solid #444;
+  border-radius: 4px;
+	cursor: pointer;
+}
+
+.msg-send-btn:hover {
+  background-color: #3f3f3f;
+}
