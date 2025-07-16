@@ -1,6 +1,5 @@
 import { fetchLogin, fetchLogout  } from "./services/authService";
 import { fetchSendMessage } from "./services/messageService";
-import { render } from "./view";
 import { state, stateUtils } from "./model";
 import { initSessionWithRegister, handleLogoutFlow, withLoading } from "./utils/appFlow";
 
@@ -11,9 +10,10 @@ function attachLoginHandlers() {
 
       const username = document.querySelector(".login-input").value;
 
-      withLoading("handling login request...", () => fetchLogin(username))
+      withLoading("handling login request...", () => fetchLogin(username)
         .then( ({ username }) => initSessionWithRegister(username))
-        .catch((err) => stateUtils.updateError(err));
+        .catch((err) => stateUtils.updateError(err))
+      );
     }
   })
 }
@@ -31,12 +31,10 @@ function attachChatHandlers() {
 
     if (e.target.classList.contains("logout-btn")) {
       let logoutError = null;
-      fetchLogout()
+      withLoading("Loging out...", () => fetchLogout()
         .catch( ({err}) => logoutError = err)
-        .finally(() => {
-          handleLogoutFlow(logoutError);
-          render(state);
-        });
+        .finally(() => handleLogoutFlow(logoutError))
+      );
     }
   });
 }
