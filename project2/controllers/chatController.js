@@ -11,6 +11,10 @@ controllers.addMessage = (req, res) => {
   const { text } = req.body;
   const channel = req.params.channel;
 
+  if (!text || !text.trim()) {
+    return res.status(400).json({ error: "empty-message" });
+  }
+
   const newMsg = messages.addMessages(channel, { sender, text });
   res.json({ message: newMsg });
 }

@@ -10,6 +10,14 @@ const state = {
   currentChannel: "general",
 };
 
+const ERROR_MESSAGE_MAP = {
+  "invalid-username": "Username must contain only letters, numbers, or underscores",
+  "auth-insufficient": "You are not authorized to log in.",
+  "network-error": "Network error, please try again later.",
+  "default": "Something went wrong. Please try again.",
+  "empty-message": "Please type something before sending.",
+};
+
 const stateUtils = {
   updateLoginState(username) {
     state.isLoggedIn = true;
@@ -21,7 +29,9 @@ const stateUtils = {
     if (status === 401) {
       stateUtils.resetLoginState();
     }
-    state.error = error;
+
+    const userFriendlyMsg = ERROR_MESSAGE_MAP[error] || ERROR_MESSAGE_MAP["default"];
+    state.error = userFriendlyMsg;
   },
 
   resetLoginState() {
@@ -42,7 +52,6 @@ const stateUtils = {
     state.loadingMsg = "";
   },
 
-  // Check if channel exist in channel list, if not don't do anything
   updateMsg(channel, newMsg) {
     if (!state.channels.includes(channel)) {
       throw new Error("channel not exist");
