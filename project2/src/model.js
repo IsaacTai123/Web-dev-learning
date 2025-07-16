@@ -17,7 +17,7 @@ const stateUtils = {
     state.error = "";
   },
 
-  updateError({status = 0, error = "unknown-error"}) {
+  updateError({status = 0, error}) {
     if (status === 401) {
       stateUtils.resetLoginState();
     }

@@ -5,7 +5,7 @@ import { fetchChannels } from "../services/channelService";
 import { fetchRegisterOnlineUser, fetchOnlineUsers } from "../services/userService"
 import { render, renderMessages, renderOnlineUsers  } from "../view";
 
-export function initializeUserSession(username) {
+export function initSessionWithRegister(username) {
   stateUtils.updateLoginState(username);
   
   return withLoading("loading online users and messages...", () => 
@@ -15,9 +15,18 @@ export function initializeUserSession(username) {
   );
 }
 
+export function initSession(username) {
+  stateUtils.updateLoginState(username);
+  
+  return withLoading("loading online users and messages...", () => 
+      syncAllFromServer()
+      .then(() => startMessageUserPolling())
+  );
+}
+
 export function handleLogoutFlow(error, reload = false) {
   stateUtils.resetLoginState();
-  if (!reload) {
+  if (!reload && error) {
     stateUtils.updateError(error);
   }
   stopPolling();
