@@ -11,11 +11,11 @@ function getMessages(channel) {
   return messages[channel] || [];
 }
 
-function addMessages(channel, { sender, text }) {
+function addMessages(channel, { sender, text, avatar }) {
   if (!messages[channel]) {
     messages[channel] = [];
   }
-  const newMsg = { sender, text, time: Date.now() };
+  const newMsg = { sender, text, avatar, time: Date.now() };
   messages[channel].push(newMsg);
   return newMsg;
 }

@@ -22,14 +22,9 @@ export function formatTime(timestamp) {
   return `${mm}/${dd}/${yyyy}, ${hh}:${min}`;
 }
 
-export function setAvatarFallback() {
-  document.querySelectorAll(".avatar").forEach(img => {
-    img.addEventListener("error", () => {
-      if (!img.dataset.fallback) {
-        img.dataset.fallback = true;
-        img.src = "./images/default.png";
-      }
-    });
-  });
+export function scrollToBottom() {
+  const msgArea = document.querySelector(".message-area");
+  if (msgArea) {
+    msgArea.scrollTop = msgArea.scrollHeight;
+  }
 }
-

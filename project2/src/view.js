@@ -2,7 +2,7 @@ import {
   escapeHTML, 
   shouldShowTime,
   formatTime,
-  setAvatarFallback,
+  scrollToBottom,
 } from "./utils/utils";
 
 export function render(state) {
@@ -60,7 +60,7 @@ function renderChatView(state) {
   `;
 
   document.querySelector(".app").innerHTML = html;
-  setAvatarFallback();
+  scrollToBottom();
 }
 
 function logoutView() {
@@ -122,13 +122,14 @@ export function renderMessages(state) {
   if (msgAreaEl && msgAreaEl.innerHTML !== msgsHTML) {
     msgAreaEl.innerHTML = msgsHTML;
   }
+  scrollToBottom();
 }
 
 function generateMessages(state) {
   const messages = state.messages[state.currentChannel] || [];
   let prevTime = 0;
 
-  const msgs = messages.map(({ sender, text, time }) => {
+  const msgs = messages.map(({ sender, text, avatar, time }) => {
     let timeHTML = "";
 
     if (shouldShowTime(time, prevTime)) {
@@ -142,7 +143,7 @@ function generateMessages(state) {
       ${timeHTML}
       <li class="message ${self}">
         <div class="sender-info">
-            <img class="avatar" src="./images/${sender.toLowerCase()}.png" alt="${sender}'s Avatar">
+            <img class="avatar" src="./images/${avatar}" alt="${sender}'s Avatar">
             <span class="username">${sender}</span>
         </div>
         <p>${escapeHTML(text)}</p>
