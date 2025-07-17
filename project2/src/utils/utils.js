@@ -23,7 +23,7 @@ export function formatTime(timestamp) {
 }
 
 export function scrollToBottom() {
-  const msgArea = document.querySelector(".message-area");
+  const msgArea = document.querySelector(".message-list");
   if (msgArea) {
     msgArea.scrollTop = msgArea.scrollHeight;
   }

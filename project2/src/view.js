@@ -151,15 +151,17 @@ function generateMessages(state) {
     `;
   }).join('');
 
-  return `<ol class="message-list">${msgs}</ol>`
-}
-
-function messagesView(state) {
   const infoHtml = state.error ? `<p class="info-msg"}>${state.error}</p>` : "";
 
   return `
+      <div class="info-wrapper">${infoHtml}</div>
+      <ol class="message-list">${msgs}</ol>
+  `;
+}
+
+function messagesView(state) {
+  return `
     <section class="message-area">
-      ${infoHtml}
       ${generateMessages(state)}
     </section>
   `;

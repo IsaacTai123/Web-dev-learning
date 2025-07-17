@@ -13,9 +13,10 @@ const state = {
 const ERROR_MESSAGE_MAP = {
   "invalid-username": "Username must contain only letters, numbers, or underscores",
   "auth-insufficient": "You are not authorized to log in.",
+  "auth-missing": "Authentication required. Please log in.",
   "network-error": "Network error, please try again later.",
-  "default": "Something went wrong. Please try again.",
   "empty-message": "Please type something before sending.",
+  "default": "Something went wrong. Please try again.",
 };
 
 const stateUtils = {
