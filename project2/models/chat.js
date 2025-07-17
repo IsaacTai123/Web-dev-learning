@@ -2,7 +2,7 @@
 // structure:
 // {
 //   general: [
-//     { sender: "", text: "", time: ""}
+//     { sender: "", text: "", time: "", avatar: "" }
 //   ],
 // }
 const messages = {};

@@ -59,7 +59,7 @@ function renderChatView(state) {
       <div class="chat-view">
         <aside class="chat-sidebar">
           ${logoutView()}
-          ${channelListView(state.channels)}
+          ${channelListView(state)}
           ${onlineUsersListView(state.users)}
         </aside>
         <main class="chat-main">
@@ -82,12 +82,16 @@ function logoutView() {
   `;
 }
 
-function channelListView(channels) {
-  const channelHTML = channels.map(channel => `
+function channelListView(state) {
+  const channelHTML = state.channels.map(channel => {
+    const selected = (state.currentChannel === channel) ? "selected" : "";
+
+    return `
       <li>
-        <button class="channel-btn">${channel}</button>
+        <button class="channel-btn ${selected}">${channel}</button>
       </li>
-    `).join("");
+    `;
+  }).join("");
   
   return `
     <section class="channels">

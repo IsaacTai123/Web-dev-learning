@@ -1,6 +1,6 @@
 "use strict";
 
-const channels = [ "general", "question", ];
+const channels = ["general", "question", "others",];
 
 function getChannels() {
   return channels;

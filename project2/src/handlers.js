@@ -1,8 +1,9 @@
 import { fetchLogin, fetchLogout  } from "./services/authService";
 import { fetchSendMessage } from "./services/messageService";
 import { state, stateUtils } from "./model";
-import { initSessionWithRegister, handleLogoutFlow, withLoading } from "./utils/appFlow";
+import { initSessionWithRegister, handleLogoutFlow, withLoading, syncMsgsOnlineUsers, startMessageUserPolling } from "./utils/appFlow";
 import { render } from "./view";
+import { stopPolling } from "./utils/polling";
 
 function attachLoginHandlers() {
   document.querySelector(".app").addEventListener("click", (e) => {
@@ -48,6 +49,15 @@ function attachChatHandlers() {
         .catch( ({err}) => logoutError = err)
         .finally(() => handleLogoutFlow(logoutError))
       );
+    }
+
+    if (e.target.classList.contains("channel-btn")) {
+      const channel = e.target.textContent.trim();
+      stopPolling();
+      withLoading("loading message...", () => syncMsgsOnlineUsers(channel)
+        .catch((err) => stateUtils.updateError(err))
+      )
+        .then(() => startMessageUserPolling(channel));
     }
   });
 }

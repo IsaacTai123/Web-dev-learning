@@ -79,6 +79,10 @@
   cursor: pointer;
 }
 
+.channel-btn.selected {
+  background-color: peru;
+}
+
 .channel-btn:hover {
   background-color: sienna;
   color: #fff;
@@ -87,6 +91,7 @@
 /* Online Users Section */
 .users {
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }

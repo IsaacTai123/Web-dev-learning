@@ -32,10 +32,10 @@ export function handleLogoutFlow(error, reload = false) {
   stopPolling();
 }
 
-export function syncMsgsOnlineUsers() {
-  return fetchChannelMessages()
+export function syncMsgsOnlineUsers(channel = "general") {
+  return fetchChannelMessages(channel)
     .then( ({ messages }) => {
-      stateUtils.loadExistMsg(state.currentChannel, messages);
+      stateUtils.loadExistMsg(channel, messages);
       return fetchOnlineUsers();
     })
     .then( ({ onlineUsers }) => {
@@ -52,8 +52,8 @@ function syncAllFromServer() {
     .then(syncMsgsOnlineUsers);
 }
 
-export function startMessageUserPolling() {
-  startPolling(syncMsgsOnlineUsers, {
+export function startMessageUserPolling(channel) {
+  startPolling( () => syncMsgsOnlineUsers(channel), {
     onSuccess: () => {
       renderOnlineUsers(state);
       renderMessages(state);
