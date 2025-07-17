@@ -16,7 +16,7 @@ export function render(state) {
 function renderLoginView(state) {
   let msgHtml = "";
   if (state.isLoading) {
-    msgHtml = `<div class="spinner">${state.loadingMsg}</div>`;
+    msgHtml = generateSpinnerHtml(state);
   } else if (state.error) {
     msgHtml = `<p class="info-msg"}">${state.error}</p>`
   }
@@ -38,24 +38,35 @@ function renderLoginView(state) {
   document.querySelector(".app").innerHTML = html;
 }
 
+function generateSpinnerHtml(state) {
+  return `
+    <div class="spinner">
+      <img src="./images/spinner.svg" alt="Loading..." class="spinner-icon" />
+      ${state.loadingMsg}
+    </div>
+  `;
+}
+
 function renderChatView(state) {
   let msgHtml = "";
   if (state.isLoading) {
-    msgHtml = `<div class="spinner">${state.loadingMsg}</div>`;
+    msgHtml = generateSpinnerHtml(state);
   }
 
   const html = `
-    ${msgHtml}
-    <div class="chat-view">
-      <aside class="chat-sidebar">
-        ${logoutView()}
-        ${channelListView(state.channels)}
-        ${onlineUsersListView(state.users)}
-      </aside>
-      <main class="chat-main">
-        ${messagesView(state)}
-        ${newMessageView()}
-      </main>
+    <div class="chat-container">
+      ${msgHtml}
+      <div class="chat-view">
+        <aside class="chat-sidebar">
+          ${logoutView()}
+          ${channelListView(state.channels)}
+          ${onlineUsersListView(state.users)}
+        </aside>
+        <main class="chat-main">
+          ${messagesView(state)}
+          ${newMessageView()}
+        </main>
+      </div>
     </div>
   `;
 
