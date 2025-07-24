@@ -4,7 +4,7 @@ import Login from './Login';
 import Game from './Game';
 
 function App() {
-  const [ username, setUsername ] = useState("");
+  const [ _, setUsername ] = useState("");
   const [ isLoggedIn, setLoggedIn ] = useState(false);
 
   const handleLogin = (username) => {
