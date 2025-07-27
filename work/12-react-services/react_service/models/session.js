@@ -10,7 +10,7 @@ function addSession(username) {
 }
 
 function getUsername(sid) {
-  return sessions[sid].username;
+  return sessions[sid]?.username;
 }
 
 function deleteSession(sid) {

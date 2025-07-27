@@ -24,6 +24,12 @@ export function fetchLogout() {
     .then(handleJsonResponse);
 }
 
+export function fetchWord() {
+  return fetch(`${path}/user/profile`)
+    .catch(handleNetworkError)
+    .then(handleJsonResponse);
+}
+
 export function fetchWordUpdate(storedWord) {
   return fetch(`${path}/user/profile`, {
     method: "POST",

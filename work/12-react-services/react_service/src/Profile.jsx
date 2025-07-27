@@ -1,30 +1,34 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './Header';
+import { fetchWord, fetchWordUpdate } from './services';
+import { ERROR_MESSAGE_MAP } from './constants';
 import './styles/profile.css';
 
 function Profile({ username, onLogout }) {
-  const [ message, setMessage ] = useState("");
+  const [ errMsg, setErrMsg ] = useState("");
   const [ storedWord, setStoredWord ] = useState("");
   const [ nextWord, setNextWord ] = useState("");
 
-  const getMsgClass = () => {
-    if (message.includes("not a valid")) return "msg-error";
-    if (message.includes("secret word")) return "msg-success";
-    return "msg-default";
-  }
+  useEffect(() => {
+    fetchWord()
+      .then(({ storedWord }) => setStoredWord(storedWord))
+      .catch((err) => {
+        console.log('error');
+        setErrMsg(ERROR_MESSAGE_MAP[err.error]);
+      });
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // if (guess.length != 5) {
-    //   setMessage(`${guess} was not a valid word`);
-    // } else if (guess.toLowerCase() === secretWord.toLowerCase()) {
-    //   setMessage(`${guess} is the secret word`);
-    // } else {
-    //   setMessage(`${guess} had ${compareLetters(guess, secretWord)} letters in common`);
-    // }
-    //
-    // setGuess("");
+    fetchWordUpdate(nextWord)
+      .then(({ storedWord }) => { 
+        setStoredWord(storedWord);
+        setNextWord("");
+      })
+      .catch(({ error }) => { 
+        onLogout(error);
+      });
   }
 
   return (
@@ -32,7 +36,7 @@ function Profile({ username, onLogout }) {
       <Header onLogout={onLogout} />
       <main className="profile-view">
         <h2>User Profile</h2>
-        {message && <p className={`msg-base ${getMsgClass()}`}>{message}</p>}
+        {errMsg && <p className={`msg-base msg-error`}>{errMsg}</p>}
         <p>User name: {username}</p>
         <p>Stored Word: {storedWord || '""'}</p>
         <form className="stored-word" onSubmit={handleSubmit}>
@@ -41,6 +45,7 @@ function Profile({ username, onLogout }) {
             id="storedWord-input"
             type="text"
             className="input storedWord-input"
+            value={nextWord}
             onChange={(e) => setNextWord(e.target.value)}
           />
           <button type="submit" className="btn update-btn">Update</button>
@@ -51,4 +56,3 @@ function Profile({ username, onLogout }) {
 }
 
 export default Profile;
-

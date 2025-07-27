@@ -3,12 +3,12 @@ import sessions from "./models/session.js";
 
 function sessionChecker(req, res, next) {
   const { sid } = req.cookies;
+  const username = sessions.getUsername(sid);
 
-  if (!sid) {
-    return res.status(401).json({ error : "auth-missing" });
+  if (!username) {
+    return res.status(403).json({ error: "auth-missing" });
   }
-  const username = sid ? sessions.getUsername(sid) : "";
-  
+
   req.username = username;
   next();
 }
@@ -20,7 +20,7 @@ function getSessionInfo(req, res) {
 function userRegister(req, res) {
   const { username } = req.body;
   
-  if (!users.isValidUsername(username)) {
+  if (!users.isValidInput(username)) {
     return res.status(400).json({ error: "invalid-username" });
   }
 
@@ -28,17 +28,9 @@ function userRegister(req, res) {
     return res.status(403).json({ error: "auth-insufficient" });
   }
 
+  users.register(username);
   res.cookie("sid", sessions.addSession(username));
   res.json({ username });
-}
-
-function updateStoredWord(req, res) {
-  const { storedWord } = req.body;
-  const username = req.username;
-
-  users.setStoredWord(username, storedWord);
-
-  res.json({ storedWord });
 }
 
 function handleLogout(req, res) {
@@ -51,9 +43,27 @@ function handleLogout(req, res) {
   res.json({ wasLoggedIn: !!username});
 }
 
+function updateStoredWord(req, res) {
+  const { storedWord } = req.body;
+  const username = req.username;
+
+  if (!users.isValidInput(storedWord)) {
+    return res.status(400).json({ error: "invalid-word" });
+  }
+  users.setStoredWord(username, storedWord);
+  res.json({ storedWord });
+}
+
+function getStoredWord(req, res) {
+  const username = req.username;
+  res.json({ storedWord: users.getStoredWord(username)});
+}
+
 export default {
   sessionChecker,
   userRegister,
+  getSessionInfo,
+  handleLogout,
   updateStoredWord,
-  getSessionInfo
+  getStoredWord
 };

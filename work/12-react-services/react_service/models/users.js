@@ -2,21 +2,24 @@
 const users = {}
 
 function register(username) {
-	if (!(username in users)) {
-		users[username] = { storedWord: "" };
-	}
-
-	return sid;
+  if (!(username in users)) {
+    users[username] = { storedWord: "" };
+  }
 };
 
-function setStoredWord(username, data) {
-	users[username].storedWord = data;
+function getStoredWord(username) {
+  return users[username]?.storedWord;
 }
 
-function isValidUsername(username) {
+function setStoredWord(username, data) {
+  users[username].storedWord = data;
+}
+
+function isValidInput(data) {
+  const VALID_PATTERN = /^[a-zA-Z0-9_]+$/;
   let isValid = true;
-  isValid = isValid && username.trim();
-  isValid = isValid && username.match(/^[a-zA-Z0-9_]+$/);
+  isValid = isValid && data.trim();
+  isValid = isValid && data.match(VALID_PATTERN);
   return isValid;
 }
 
@@ -28,8 +31,9 @@ function isAuthorizedUser(username) {
 }
 
 export default {
-	register,
-	setStoredWord,
-  isValidUsername,
+  register,
+  getStoredWord,
+  setStoredWord,
+  isValidInput,
   isAuthorizedUser
 }
