@@ -3,7 +3,7 @@ import { fetchLogin } from './services';
 import { ERROR_MESSAGE_MAP } from './constants';
 import './styles/login.css';
 
-function Login({ onLogin, message: externalMsg }) {
+function Login({ onLogin, message: externalMsg, startLoading, stopLoading }) {
   const [ username, setUsername ] = useState("");
   const [ message, setMessage ] = useState(externalMsg || "");
 
@@ -11,19 +11,21 @@ function Login({ onLogin, message: externalMsg }) {
     e.preventDefault();
 
     if (username === "dog") {
-      setMessage("Username is not a valid user");
+      return setMessage("Username is not a valid user");
     } else if (!/^[a-zA-Z0-9]+$/.test(username)) {
-      setMessage("Username contains invalid characters");
+      return setMessage("Username contains invalid characters");
     } 
 
+    startLoading("Logging in...");
     fetchLogin(username)
       .then(() => onLogin(username))
-      .catch((err) => setMessage(ERROR_MESSAGE_MAP[err.error]));
+      .catch((err) => setMessage(ERROR_MESSAGE_MAP[err.error]))
+      .finally(() => stopLoading());
   }
 
   const getMsgClass = () => {
-    if (!message.includes("loading")) return "msg-loading"; 
-    return "";
+    if (typeof message !== 'string') return "";
+    return message.includes("loading") ? "msg-loading" : "msg-error";
   }
 
   return (
