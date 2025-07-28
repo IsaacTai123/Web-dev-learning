@@ -6,6 +6,7 @@ function sessionChecker(req, res, next) {
   const username = sessions.getUsername(sid);
 
   if (!username) {
+    res.clearCookie("sid");
     return res.status(403).json({ error: "auth-missing" });
   }
 

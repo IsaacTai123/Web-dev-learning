@@ -5,7 +5,7 @@ import './styles/login.css';
 
 function Login({ onLogin, message: externalMsg, startLoading, stopLoading }) {
   const [ username, setUsername ] = useState("");
-  const [ message, setMessage ] = useState(externalMsg || "");
+  const [ message, setMessage ] = useState(ERROR_MESSAGE_MAP[externalMsg] || "");
 
   const handleSubmit = (e) => {
     e.preventDefault();
