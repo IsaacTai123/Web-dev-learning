@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { fetchLogin } from './services';
 import { ERROR_MESSAGE_MAP } from './constants';
 import './styles/login.css';
+import { validateUsername, getMsgClass } from './validation';
 
 function Login({ onLogin, message: externalMsg, startLoading, stopLoading }) {
   const [ username, setUsername ] = useState("");
@@ -10,22 +11,16 @@ function Login({ onLogin, message: externalMsg, startLoading, stopLoading }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (username === "dog") {
-      return setMessage("Username is not a valid user");
-    } else if (!/^[a-zA-Z0-9]+$/.test(username)) {
-      return setMessage("Username contains invalid characters");
-    } 
+    const errorMsg = validateUsername(username);
+    if (errorMsg) {
+      return setMessage(errorMsg);
+    }
 
     startLoading("Logging in...");
     fetchLogin(username)
       .then(() => onLogin(username))
       .catch((err) => setMessage(ERROR_MESSAGE_MAP[err.error]))
       .finally(() => stopLoading());
-  }
-
-  const getMsgClass = () => {
-    if (typeof message !== 'string') return "";
-    return message.includes("loading") ? "msg-loading" : "msg-error";
   }
 
   return (

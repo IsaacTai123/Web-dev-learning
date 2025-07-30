@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 export default function useLoading() {
-  const [ loading, setLoading ] = useState({isLoading: false, loadingCtx: ""});
+  const [ loading, setLoading ] = useState({isLoading: false, loadingMsg: ""});
 
-  const startLoading = (ctx) => setLoading({isLoading: true, loadingCtx: ctx});
-  const stopLoading = () => setLoading({ isLoading: false, loadingCtx: "" });
+  const startLoading = useCallback((ctx) => setLoading({isLoading: true, loadingMsg: ctx}), []);
+  const stopLoading = useCallback(() => setLoading({ isLoading: false, loadingMsg: "" }), []);
 
   return { loading, startLoading, stopLoading };
 }

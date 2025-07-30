@@ -48,11 +48,11 @@ function Profile({ username, onLogout, startLoading, stopLoading }) {
         <p>User name: {username}</p>
         <p>Stored Word: {storedWord || '""'}</p>
         <form className="stored-word" onSubmit={handleSubmit}>
-          <label htmlFor="storedWord-input">Update stored word</label>
+          <label htmlFor="stored-word-input">Update stored word</label>
           <input
-            id="storedWord-input"
+            id="stored-word-input"
             type="text"
-            className="input storedWord-input"
+            className="input stored-word-input"
             value={nextWord}
             onChange={(e) => setNextWord(e.target.value)}
           />

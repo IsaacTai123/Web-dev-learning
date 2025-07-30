@@ -36,7 +36,7 @@ function App() {
   return (
     <div className="app">
       {loading.isLoading && 
-        <LoadingSpinner message={loading.loadingCtx} />
+        <LoadingSpinner message={loading.loadingMsg} />
       }
       {
         isLoggedIn 
